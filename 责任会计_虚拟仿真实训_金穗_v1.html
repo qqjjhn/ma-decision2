@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金穗农业合作社·责任会计实训｜管理会计虚拟仿真</title>
+<style>
+:root{
+  --green:#2e7d32; --green-dk:#1b5e20; --bg:#e8f5e9;
+  --gold:#8a6d1f; --gold-bar:#d9a521; --gold-soft:#fbf3dc;
+  --blue:#1565c0; --blue-soft:#e8f1fb;
+  --red:#c62828; --red-soft:#fdecea;
+  --ink:#22331f; --ink-soft:#5a6b5a; --card:#ffffff; --line:#cfe2cf;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);line-height:1.75;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",sans-serif;}
+[hidden]{display:none!important}
+.wrap{max-width:980px;margin:0 auto;padding:16px 14px 70px}
+
+/* ---------- 头部 ---------- */
+.hd{background:linear-gradient(135deg,#2e7d32,#1b5e20);color:#fff;border-radius:14px;padding:20px 18px 16px;margin-top:6px}
+.hd .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.hd .badge{font-size:12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 10px}
+.hd h1{font-size:clamp(19px,4.6vw,26px);letter-spacing:.5px;line-height:1.4}
+.hd .sub{font-size:13px;opacity:.92;margin-top:6px}
+.goal{background:var(--gold-soft);border:2px solid var(--gold);border-radius:10px;padding:12px 16px;margin:12px 0 4px;font-size:14px}
+.goal b{color:var(--gold)}
+
+/* ---------- 进度步骤 ---------- */
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.step{flex:1 1 150px;min-width:132px;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--ink-soft);display:flex;align-items:center;gap:8px}
+.step .no{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#e3eee3;color:var(--green-dk);font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.step.cur{border-color:var(--green);color:var(--green-dk);font-weight:600;box-shadow:0 0 0 3px rgba(46,125,50,.12)}
+.step.done{color:var(--green-dk)}
+.step.done .no{background:var(--green);color:#fff}
+
+/* ---------- 卡片通用 ---------- */
+.card{background:var(--card);border-radius:12px;padding:16px;margin:14px 0;box-shadow:0 1px 5px rgba(27,94,32,.08)}
+.card h2{font-size:17px;color:var(--green-dk);margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h2 .tag{font-size:12px;font-weight:400;color:var(--ink-soft)}
+
+/* ---------- 情境 ---------- */
+.story p{font-size:15px;text-indent:2em;margin-bottom:12px}
+svg.chart,svg.hero{display:block;width:100%;height:auto}
+svg.hero{border-radius:10px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+.plan{border:1.5px solid var(--line);border-radius:10px;padding:12px;font-size:13px;background:#fcfdfc}
+.plan h3{font-size:15px;margin-bottom:6px}
+.plan.a h3{color:var(--gold)} .plan.b h3{color:var(--green)} .plan.c h3{color:var(--blue)}
+.plan .lim{display:block;margin-top:6px;font-size:12px;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:6px}
+.databar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.databar span{font-size:12.5px;background:#eef5ee;border-radius:999px;padding:3px 12px;color:var(--green-dk)}
+.cta{margin-top:14px;text-align:center}
+.btn{appearance:none;border:none;cursor:pointer;font-family:inherit;border-radius:10px;font-size:15px;transition:transform .12s ease,box-shadow .12s ease,background .12s ease}
+.btn:active{transform:scale(.97)}
+.btn.solid{background:var(--green);color:#fff;padding:11px 26px;font-weight:600;box-shadow:0 2px 6px rgba(27,94,32,.25)}
+.btn.solid:hover{background:var(--green-dk)}
+.btn.solid:disabled{background:#9db89d;cursor:not-allowed;box-shadow:none}
+.btn.ghost{background:#fff;color:var(--green-dk);border:1.5px solid var(--green);padding:8px 18px}
+.btn.ghost:hover{background:#f0f7f0}
+.btn.sm{font-size:13px;padding:7px 14px}
+
+/* ---------- 方法速览 ---------- */
+details.meth{border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;background:#fbfdfb;font-size:13.5px}
+details.meth summary{cursor:pointer;font-weight:600;color:var(--green-dk);list-style:none}
+details.meth summary::-webkit-details-marker{display:none}
+details.meth summary::before{content:"▸ ";color:var(--green)}
+details.meth[open] summary::before{content:"▾ "}
+details.meth ul{margin:8px 0 2px 18px}
+details.meth li{margin:4px 0}
+
+/* ---------- 参数面板 ---------- */
+.sld{margin:12px 0}
+.sld .lab{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;font-size:14px;font-weight:600}
+.sld .lab .val{font-size:13px;font-weight:700;color:var(--green-dk);background:#eef5ee;border-radius:999px;padding:2px 12px}
+.sld .hint{font-size:12px;color:var(--ink-soft);font-weight:400}
+.sld input[type=range]{width:100%;accent-color:var(--green);height:26px;margin-top:4px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.presets .cap{font-size:13px;color:var(--ink-soft);margin-right:2px}
+.chip{background:#fff;border:1.5px solid var(--gold);color:var(--gold);border-radius:999px;padding:5px 14px;font-size:13px;cursor:pointer;font-family:inherit;transition:background .12s}
+.chip:hover{background:var(--gold-soft)}
+.notice{font-size:12.5px;color:var(--red);margin-top:10px}
+
+/* ---------- 测算区 ---------- */
+.estrow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.est{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;background:#fff;flex:1 1 150px}
+.est .k{color:var(--ink-soft);font-size:12px}
+.est .v{font-size:clamp(17px,4vw,21px);font-weight:800;font-variant-numeric:tabular-nums;color:var(--green-dk)}
+.est .v.q{color:var(--ink-soft)}
+.est.hide{border-style:dashed;background:#fafcfa}
+.est .src{font-size:11.5px;color:var(--ink-soft);margin-top:2px}
+.chartbox{border:1.5px solid var(--line);border-radius:10px;padding:12px 10px 6px;background:#fff;margin-top:12px}
+.chartbox h4{font-size:14px;color:var(--green-dk);margin-bottom:4px}
+.chartbox .leg{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--ink-soft);padding:4px 4px 6px}
+.chartbox .leg i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.mcard{border:2px solid var(--line);border-radius:10px;padding:12px 10px;text-align:center;background:#fff}
+.mcard .nm{font-size:13px;font-weight:700;color:var(--ink-soft)}
+.mcard .big{font-size:clamp(19px,4.6vw,25px);font-weight:800;margin:2px 0;font-variant-numeric:tabular-nums;color:var(--green-dk)}
+.mcard .big.q{color:#9db89d}
+.mcard .unit{font-size:11.5px;color:var(--ink-soft)}
+.mcard .brk{font-size:11px;color:var(--ink-soft);margin-top:6px;border-top:1px dashed var(--line);padding-top:6px;line-height:1.5}
+.mcard.good{border-color:var(--green);box-shadow:0 0 0 3px rgba(46,125,50,.15)}
+.mcard.bad{border-color:var(--red);background:var(--red-soft)}
+.mcard.bad .big{color:var(--red)}
+
+/* ---------- 决策区 ---------- */
+.q{margin:14px 0;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fcfdfc}
+.q .qt{font-size:15px;font-weight:600;margin-bottom:4px}
+.q .qt b{color:var(--green-dk)}
+.q .qh{font-size:12.5px;color:var(--ink-soft);margin-bottom:8px}
+.q .qh code{background:#eef5ee;border-radius:4px;padding:1px 6px;font-family:Consolas,"Courier New",monospace;font-size:12px;color:var(--green-dk)}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{flex:1 1 220px;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;cursor:pointer;display:flex;gap:8px;align-items:center;background:#fff}
+.opt:hover{border-color:var(--green)}
+.opt input{accent-color:var(--green);width:18px;height:18px}
+.opt.sel{border-color:var(--green);background:#f2f9f2}
+.fillrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.fillrow input{flex:1 1 180px;font-size:16px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;background:#fff;color:var(--ink)}
+.fillrow input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(46,125,50,.12)}
+.fillrow .u{font-size:13px;color:var(--ink-soft)}
+.fb{margin-top:8px;font-size:13.5px;border-radius:8px;padding:8px 12px}
+.fb.ok{background:#e8f5e9;color:var(--green-dk);border:1px solid #bcdcbc}
+.fb.bad{background:var(--red-soft);color:var(--red);border:1px solid #f2c4bd}
+.trynote{font-size:12.5px;color:var(--ink-soft);margin-top:10px}
+.submitrow{margin-top:16px;text-align:center}
+
+/* ---------- 揭晓区 ---------- */
+.reveal-anim{animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.resline{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.resline .fb{flex:1 1 260px;margin-top:0}
+details.calc{border:1.5px solid var(--green);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fbfdfb;font-size:14px}
+details.calc summary{cursor:pointer;font-weight:700;color:var(--green-dk);list-style:none}
+details.calc summary::-webkit-details-marker{display:none}
+details.calc summary::before{content:"▸ ";color:var(--green)}
+details.calc[open] summary::before{content:"▾ "}
+.cstep{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:10px 0;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.cstep .k{font-weight:700;color:var(--green-dk)}
+.cstep .v{font-weight:800;font-variant-numeric:tabular-nums}
+.cstep .v.pos{color:var(--green-dk)} .cstep .v.negv{color:var(--red)}
+.callout{border:2px solid var(--gold);background:var(--gold-soft);border-radius:10px;padding:12px 16px;font-size:14px;margin:12px 0}
+.callout b{color:var(--gold)}
+table.rev{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+table.rev th,table.rev td{border:1px solid var(--line);padding:8px 10px;text-align:center}
+table.rev th{background:#eef5ee;color:var(--green-dk);font-weight:700}
+table.rev td.num{font-variant-numeric:tabular-nums}
+table.rev tr.better td{background:#e8f5e9;font-weight:700;color:var(--green-dk)}
+.ending{font-size:14.5px;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.ending p{margin:6px 0}
+.scorebox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.scorebox .sc{font-size:24px;font-weight:800;color:var(--green-dk);font-variant-numeric:tabular-nums}
+.scorebox .word{font-size:14px;font-weight:700;border-radius:999px;padding:3px 14px}
+.scorebox .word.good{background:#e8f5e9;color:var(--green-dk);border:1px solid #a5d6a7}
+.scorebox .word.mid{background:var(--gold-soft);color:var(--gold);border:1px solid #e3cd8a}
+.scorebox .word.low{background:var(--red-soft);color:var(--red);border:1px solid #f2c4bd}
+.scorebox .best{font-size:12.5px;color:var(--ink-soft);margin-left:auto}
+
+/* ---------- 导出区 ---------- */
+.export.locked{opacity:.55;pointer-events:none}
+.export .locknote{font-size:13px;color:var(--red);margin-bottom:8px}
+.export .locknote[hidden]{display:none!important}
+.export label{font-size:13.5px;font-weight:600;display:block;margin:10px 0 4px}
+.export input{font-size:15px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;width:min(320px,100%);font-family:inherit;background:#fff}
+.export textarea{width:100%;min-height:280px;font-size:13px;line-height:1.8;padding:12px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;background:#fbfdfb;color:var(--ink);resize:vertical}
+.export .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.foot{font-size:12px;color:var(--ink-soft);text-align:center;margin-top:22px;line-height:1.8}
+
+/* ---------- 提示浮层 ---------- */
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:rgba(27,94,32,.94);color:#fff;font-size:13.5px;border-radius:999px;padding:9px 20px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;max-width:86vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:860px){}
+@media(max-width:640px){
+  .plans{grid-template-columns:1fr}
+  .mgrid{grid-template-columns:repeat(2,1fr)}
+  .step{flex:1 1 100%}
+  .card{padding:13px}
+}
+@media(max-width:400px){.mgrid{grid-template-columns:1fr}}
+/* ---------- 云收口提交（新增） ---------- */
+.subcloud{border:2px solid var(--green);border-radius:10px;padding:14px 16px;margin-top:16px;background:#f4faf4}
+.subcloud .subhr{border:none;border-top:1px dashed var(--line);margin:2px 0 12px}
+.subcloud .subttl{font-size:15px;font-weight:700;color:var(--green-dk);margin-bottom:6px}
+.subcloud .subint{font-size:12.5px;color:var(--ink-soft);margin:0 0 10px}
+.subcloud .fillrow{margin-bottom:10px}
+.subcloud .acts{margin-top:4px}
+.risk-demo{font-size:12.5px;color:var(--gold);background:var(--gold-soft);border:1px dashed var(--gold);border-radius:8px;padding:8px 10px;margin:2px 0 8px;line-height:1.6}
+
+/* ---------- 第8章 标准成本法 增补样式 ---------- */
+.chip.on{background:var(--gold);color:#fff}
+.chip.on:hover{background:#6f5716}
+.sldgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+table.rev td.fav{color:var(--green-dk);font-weight:700}
+table.rev td.adv{color:var(--red);font-weight:700}
+@media(max-width:720px){.sldgrid{grid-template-columns:1fr}}
+
+/* ---------- 责任会计 增补样式 ---------- */
+table.rp{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+table.rp caption{caption-side:top}
+table.rp th,table.rp td{border:1px solid var(--line);padding:7px 8px;text-align:center}
+table.rp th{background:#eef5ee;color:var(--green-dk);font-weight:700;font-size:12.5px}
+table.rp td.rh{text-align:left;font-weight:600;color:var(--green-dk)}
+table.rp td.num{font-variant-numeric:tabular-nums}
+table.rp td.q{color:#9db89d;font-weight:700;border:none;background:transparent;border-radius:0;padding:7px 8px}
+table.rp td.note{text-align:left;font-size:11.5px;color:var(--ink-soft)}
+table.rp tr.hl td{background:#eef5ee;font-weight:700}
+table.rp td.adv{color:var(--red);font-weight:700}
+table.rp td.fav{color:var(--green-dk);font-weight:700}
+/* 指标卡未解状态：.q 在基础样式里是"题干卡片"，此处把被误套的边框/底色卸掉 */
+.mcard .big.q{border:none;background:transparent;padding:0;margin:2px 0;border-radius:0}
+.rpwrap{width:100%}
+.budnote{font-size:11.5px;color:var(--ink-soft);margin-top:6px;line-height:1.6}
+@media(max-width:640px){table.rp{font-size:11.5px}
+  .rpwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #rpCost{min-width:440px}
+  .rpwrap table.rev{min-width:440px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= 头部 ================= -->
+  <header class="hd">
+    <div class="badges">
+      <span class="badge">责任会计 · 三类责任中心</span>
+      <span class="badge">成本中心 → 利润中心 → 投资中心</span>
+      <span class="badge">虚拟仿真实训 · 约 15 分钟</span>
+    </div>
+    <h1>金穗农业合作社：三段产业链，三本账，谁对什么负责？</h1>
+    <div class="sub">理事会要把“一笔糊涂账”拆成三本明白账。大田组种鲜穗、加工车间做速冻玉米粒、合作社对全社资产负责。鲜穗从田里进车间，得先定一个内部结算价——这个价定高定低，直接决定谁的报表好看、谁的奖金泡汤。你要做的，是把三个中心的账各算一遍，再说清这个价到底“搬”走了什么。</div>
+  </header>
+
+  <div class="goal">本实训练两样本事：<b>第一，按“可控”这条线把一条产业链切成三个责任中心</b>（成本中心只背成本、利润中心加背收入、投资中心再背资产），编出三张责任报告；<b>第二，看清内部转移价格的作用边界</b>——它只在中心之间搬利润，一分钱也不会改变全社的利润总额。</div>
+
+  <div class="steps" id="steps">
+    <div class="step cur" data-step="1"><span class="no">1</span>划分中心</div>
+    <div class="step" data-step="2"><span class="no">2</span>调准参数</div>
+    <div class="step" data-step="3"><span class="no">3</span>编责任报告</div>
+    <div class="step" data-step="4"><span class="no">4</span>核对通过</div>
+    <div class="step" data-step="5"><span class="no">5</span>带走成果</div>
+  </div>
+
+  <!-- ================= 情境 ================= -->
+  <section class="card story" id="secStory">
+    <h2>一、处境 <span class="tag">先读 40 秒，看清三家各自对什么负责</span></h2>
+    <p>金穗农业专业合作社今年推行内部经济责任制。理事会把一条速冻玉米粒产业链切成三段：<b>大田种植作业组</b>种鲜穗，<b>速冻加工车间</b>把鲜穗加工成速冻玉米粒卖给省城商超，<b>合作社</b>作为独立法人对全社的资产与利润负责。三段不是“一盘账”，而是“三本账”。</p>
+    <p>去年这盘账是糊涂的：车间说“鲜穗太贵，我们没赚钱”；大田组说“我们只管种，成本就这么多”；理事会看全社报表觉得还行。分不清谁的责任，奖罚就落不下去，也没人愿意为多耗的鲜穗、多花的钱负责。今年会计芳姐先把三个责任中心立起来：<b>谁可控、谁负责</b>；再把鲜穗的内部结算价定下来。</p>
+    <p>她把今年的账摊开：全年产销 10 万件、售价 20 元/件（沿用上一年度预算口径）；每件耗鲜穗 5 千克，市场价 0.60 元/千克。加工环节单位人工 6 元、变动制造费用 1.6 元；加工车间可控固定制费 18.24 万元（固定制费 24.24 万元扣除折旧 6 万元）。折旧与合作社管理费共 18 万元不摊进班组考核；合作社另按 12 万元/年向车间分摊共同固定成本。</p>
+
+    <svg class="hero" viewBox="0 0 640 230" role="img" aria-label="金穗合作社产业链三段：稻田与种植作业组、加工车间、冷链货车，三段之间以内部转移价结算">
+      <rect width="640" height="230" fill="#fbf6e9"/>
+      <circle cx="588" cy="38" r="20" fill="#f2c84b"/>
+      <path d="M0 118 Q110 96 220 116 T450 110 T640 120 V230 H0 Z" fill="#d9ead9"/>
+      <rect x="0" y="140" width="640" height="90" fill="#e7dcb4"/>
+      <!-- 左：稻田 + 三人作业 -->
+      <g>
+        <path d="M10 150 h150 l-14 34 H24 Z" fill="#8fbf6f"/>
+        <g stroke="#5f8f47" stroke-width="2">
+          <path d="M28 184 l10 -24 M52 184 l10 -24 M76 184 l10 -24 M100 184 l10 -24 M124 184 l10 -24"/>
+        </g>
+        <g fill="#2f4f2f">
+          <circle cx="46" cy="140" r="6"/><path d="M39 148 q7 -6 14 0 v14 h-14 Z"/>
+          <circle cx="86" cy="142" r="6"/><path d="M79 150 q7 -6 14 0 v12 h-14 Z"/>
+          <circle cx="124" cy="140" r="6"/><path d="M117 148 q7 -6 14 0 v14 h-14 Z"/>
+        </g>
+        <text x="84" y="206" text-anchor="middle" font-size="10.5" fill="#3f5a3f">大田种植作业组</text>
+      </g>
+      <!-- 中：加工车间 -->
+      <g>
+        <rect x="232" y="96" width="120" height="66" fill="#f4faf4" stroke="#7cb57c" stroke-width="2"/>
+        <path d="M226 96 l66 -22 l66 22 Z" fill="#bcdcbc" stroke="#7cb57c" stroke-width="2"/>
+        <rect x="248" y="118" width="22" height="44" fill="#cfe2cf" stroke="#7cb57c" stroke-width="1.5"/>
+        <rect x="282" y="112" width="24" height="20" fill="#e8f5e9" stroke="#7cb57c" stroke-width="1.5"/>
+        <rect x="316" y="112" width="24" height="20" fill="#e8f5e9" stroke="#7cb57c" stroke-width="1.5"/>
+        <rect x="282" y="140" width="58" height="22" rx="2" fill="#ffffff" stroke="#7cb57c" stroke-width="1.5"/>
+        <g fill="#2e7d32"><rect x="287" y="145" width="6" height="12"/><rect x="298" y="143" width="6" height="14"/><rect x="309" y="146" width="6" height="11"/></g>
+        <text x="292" y="206" text-anchor="middle" font-size="10.5" fill="#3f5a3f">速冻加工车间</text>
+      </g>
+      <!-- 右：冷库货车 -->
+      <g>
+        <rect x="416" y="104" width="96" height="58" rx="3" fill="#ffffff" stroke="#a89580" stroke-width="2"/>
+        <rect x="424" y="112" width="34" height="42" fill="#e8f1fb" stroke="#a89580" stroke-width="1.5"/>
+        <path d="M466 112 h38 v42 h-38 Z" fill="#f7fbff" stroke="#a89580" stroke-width="1.5"/>
+        <path d="M474 120 h22 M474 130 h22 M474 140 h22" stroke="#c3d6e6" stroke-width="2"/>
+        <circle cx="436" cy="172" r="9" fill="#5a6b5a" stroke="#3f5a3f" stroke-width="2"/>
+        <circle cx="486" cy="172" r="9" fill="#5a6b5a" stroke="#3f5a3f" stroke-width="2"/>
+        <text x="464" y="206" text-anchor="middle" font-size="10.5" fill="#3f5a3f">冷链与销售（全社口径）</text>
+      </g>
+      <!-- 流转箭头 -->
+      <g stroke="#8a6d1f" stroke-width="2.5" fill="none">
+        <path d="M166 140 h58"/><path d="M218 134 l8 6 l-8 6"/>
+        <path d="M356 140 h54"/><path d="M404 134 l8 6 l-8 6"/>
+      </g>
+      <text x="196" y="130" text-anchor="middle" font-size="9.5" fill="#8a6d1f">内部转移价</text>
+      <text x="384" y="130" text-anchor="middle" font-size="9.5" fill="#8a6d1f">出厂</text>
+      <!-- 责任中心牌子 -->
+      <g font-size="9.5" text-anchor="middle">
+        <rect x="30" y="60" width="86" height="20" rx="10" fill="#8a6d1f"/>
+        <text x="73" y="74" fill="#fff">成本中心</text>
+        <rect x="248" y="58" width="86" height="20" rx="10" fill="#2e7d32"/>
+        <text x="291" y="72" fill="#fff">利润中心</text>
+        <rect x="421" y="60" width="86" height="20" rx="10" fill="#1565c0"/>
+        <text x="464" y="74" fill="#fff">投资中心</text>
+      </g>
+    </svg>
+
+    <div class="plans">
+      <div class="plan a">
+        <h3>成本中心 · 大田组</h3>
+        只对<b>可控成本</b>负责：种子化肥农药、田间作业费。农机折旧与合作社交付的管理费不列考核。
+        <span class="lim">考核指标：责任成本差异</span>
+      </div>
+      <div class="plan b">
+        <h3>利润中心 · 加工车间</h3>
+        有采购权（按内部转移价买鲜穗）也有销售权（对外卖成品），既背成本也背收入。
+        <span class="lim">考核指标：销售毛利／部门贡献毛益／营业利润</span>
+      </div>
+      <div class="plan c">
+        <h3>投资中心 · 全社</h3>
+        既背利润，又背占用的资产——投 100 万元设备赚 10 万元，与投 200 万元赚 10 万元不是一回事。
+        <span class="lim">考核指标：投资报酬率／剩余收益</span>
+      </div>
+    </div>
+
+    <div class="databar">
+      <span>销量 10 万件</span>
+      <span>售价 20 元/件</span>
+      <span>鲜穗 5 千克 × 0.60 元/千克</span>
+      <span>加工变动 7.60 元/件（人工 6.00＋变制 1.60）</span>
+      <span>固定制费 242,400 元（含折旧 60,000）</span>
+      <span>大田组标准变动 0.42 元/千克</span>
+    </div>
+    <p style="font-size:12px;color:var(--ink-soft);margin-top:8px;line-height:1.7">口径说明：销量、售价、鲜穗单耗与单价、加工单位人工与变动制费、固定制费 242,400 元（含折旧 60,000 元）沿用上一年度预算原数；大田组标准单位变动成本 0.42 元/千克、可控固定成本预算 9 万元、不可控成本 18 万元、加工车间可控固定制费 18.24 万元、分摊共同固定 12 万元、鲜穗产能 600 吨、经营资产 200 万元与最低报酬率 10%，为本关教学设定值，均可在第二节按合作社实际改动。</p>
+
+    <details class="meth">
+      <summary>方法速览：责任会计的三步（先点开看规则，再动手算）</summary>
+      <ul>
+        <li><b>第一步 划中心</b>：按“能不能控制”划——成本中心只对成本负责；利润中心再加收入；投资中心再加占用的资产。三者层层加码，责任也层层加码。</li>
+        <li><b>第二步 定口径</b>：可控成本要同时满足三条——本中心能控制、能用指标计量、能事先知道。凡不可控（折旧、总部分摊），<b>不进责任报告</b>，但照样进产品成本与全社利润。</li>
+        <li><b>第三步 编报告</b>：责任预算必须<b>按实际业务量重编（弹性预算）</b>——产量一变，拿年初的固定预算去比，差异就成了“产量的锅”。重编之后，差异才只剩价格与耗用两条线。</li>
+        <li><b>内部转移价格</b>：有闲置产能时，下限＝单位变动成本；无闲置产能时，下限＝单位变动成本＋机会成本（＝市场价）。转移价在上下限之间怎么定，<b>只改变利润在中心之间的分配，不改变全社总额</b>。</li>
+        <li><b>投资中心的两个指标</b>：投资报酬率＝营业利润÷经营资产，直观但会诱发“弃优”；剩余收益＝营业利润−经营资产×最低报酬率，能治弃优，但规模不可比。两个一起看。</li>
+      </ul>
+    </details>
+
+    <div class="cta">
+      <button class="btn solid" id="btnStart" type="button">规则清楚了，开始调参</button>
+    </div>
+  </section>
+
+  <!-- ================= 参数面板 ================= -->
+  <section class="card" id="secPanel">
+    <h2>二、调准参数 <span class="tag">拖动滑块，三张责任报告实时重算；提交后再改参数，本轮作答自动重置</span></h2>
+
+    <div class="sldgrid">
+      <div class="sld">
+        <div class="lab"><span>加工产量 <span class="hint">决定鲜穗耗用与全部收入成本</span></span><span class="val" id="vQty">100,000 件</span></div>
+        <input type="range" id="sldQty" min="80000" max="120000" step="2000" value="100000" aria-label="加工产量，件">
+      </div>
+      <div class="sld">
+        <div class="lab"><span>对外售价 <span class="hint">速冻玉米粒出厂价</span></span><span class="val" id="vPrice">20.0 元/件</span></div>
+        <input type="range" id="sldPrice" min="16" max="24" step="0.5" value="20" aria-label="对外售价，元每件">
+      </div>
+      <div class="sld">
+        <div class="lab"><span>鲜穗内部转移价 <span class="hint">大田组卖给车间的结算价（市场价 0.60）</span></span><span class="val" id="vPt">0.60 元/千克</span></div>
+        <input type="range" id="sldPt" min="0.4" max="0.9" step="0.05" value="0.6" aria-label="鲜穗内部转移价，元每千克">
+      </div>
+      <div class="sld">
+        <div class="lab"><span>鲜穗单耗 <span class="hint">每件成品耗用鲜穗量</span></span><span class="val" id="vAq">5.2 千克/件</span></div>
+        <input type="range" id="sldAq" min="4.4" max="6.2" step="0.1" value="5.2" aria-label="鲜穗单耗，千克每件">
+      </div>
+      <div class="sld">
+        <div class="lab"><span>大田组实际单位变动成本 <span class="hint">标准 0.42 元/千克</span></span><span class="val" id="vVc1">0.46 元/千克</span></div>
+        <input type="range" id="sldVc1" min="0.34" max="0.6" step="0.02" value="0.46" aria-label="大田组实际单位变动成本，元每千克">
+      </div>
+      <div class="sld">
+        <div class="lab"><span>大田组实际可控固定成本 <span class="hint">预算 90,000 元</span></span><span class="val" id="vF1">96,000 元</span></div>
+        <input type="range" id="sldF1" min="70000" max="130000" step="2000" value="96000" aria-label="大田组实际可控固定成本，元">
+      </div>
+      <div class="sld">
+        <div class="lab"><span>全社经营资产 <span class="hint">土地＋车间设备＋冷库＋流动资金</span></span><span class="val" id="vTa">200 万元</span></div>
+        <input type="range" id="sldTa" min="1500000" max="3000000" step="100000" value="2000000" aria-label="全社经营资产，元">
+      </div>
+      <div class="sld">
+        <div class="lab"><span>最低报酬率 <span class="hint">理事会要求的资产回报底线</span></span><span class="val" id="vR">10.0%</span></div>
+        <input type="range" id="sldR" min="6" max="15" step="0.5" value="10" aria-label="最低报酬率，百分比">
+      </div>
+    </div>
+
+    <div class="presets">
+      <span class="cap">典型情境一键打版：</span>
+      <button class="chip" type="button" data-qty="100000" data-price="20" data-pt="0.6" data-aq="5.2" data-vc1="0.46" data-f1="96000" data-ta="2000000" data-r="10">理事会基准版</button>
+      <button class="chip" type="button" data-qty="100000" data-price="20" data-pt="0.6" data-aq="5.2" data-vc1="0.54" data-f1="96000" data-ta="2000000" data-r="10">鲜穗涨价版</button>
+      <button class="chip" type="button" data-qty="100000" data-price="20" data-pt="0.6" data-aq="6" data-vc1="0.46" data-f1="96000" data-ta="2000000" data-r="10">单耗失控版</button>
+      <button class="chip" type="button" data-qty="100000" data-price="20" data-pt="0.45" data-aq="5.2" data-vc1="0.46" data-f1="96000" data-ta="2000000" data-r="10">压价结算版</button>
+      <button class="chip" type="button" data-qty="100000" data-price="20" data-pt="0.6" data-aq="5.2" data-vc1="0.46" data-f1="96000" data-ta="3000000" data-r="10">资产虚高版</button>
+      <button class="chip" type="button" data-qty="100000" data-price="24" data-pt="0.6" data-aq="5.2" data-vc1="0.46" data-f1="96000" data-ta="2000000" data-r="10">提价版</button>
+      <button class="btn ghost sm" id="btnDefault" type="button">恢复默认参数</button>
+    </div>
+    <div class="notice">提示：先把「鲜穗内部转移价」从 0.60 拖到 0.45 再拖到 0.80，盯着第四节的转移价图看——车间那条线一路下坡，全社那条线一动不动。这就是“只搬利润、不改总额”。</div>
+  </section>
+
+  <!-- ================= 测算区 ================= -->
+  <section class="card">
+    <h2>三、编责任报告 <span class="tag">给定政策已填好；要你算的格子，提交前一律留「？」</span></h2>
+
+    <div class="rpwrap">
+    <table class="rp" id="rpCost">
+      <caption style="text-align:left;font-size:12.5px;color:var(--ink-soft);padding-bottom:4px">表一　大田种植作业组责任成本报告（成本中心）（金额单位：元）</caption>
+      <thead>
+        <tr><th style="width:34%">项目</th><th>责任预算（按实际交付量重编）</th><th>实际</th><th>差异（不利为正）</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    </div>
+
+    <div class="rpwrap">
+    <table class="rp" id="rpProfit">
+      <caption style="text-align:left;font-size:12.5px;color:var(--ink-soft);padding-bottom:4px">表二　速冻加工车间责任利润报告（利润中心）（金额单位：元）</caption>
+      <thead>
+        <tr><th style="width:56%">项目</th><th>金额</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    </div>
+
+    <div class="rpwrap">
+    <table class="rp" id="rpInv">
+      <caption style="text-align:left;font-size:12.5px;color:var(--ink-soft);padding-bottom:4px">表三　金穗合作社投资中心业绩报告（金额单位：元）</caption>
+      <thead>
+        <tr><th style="width:56%">项目</th><th>金额</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    </div>
+
+    <div class="chartbox" id="ptBox">
+      <h4>内部转移价的两条线：车间营业利润随价下降，全社营业利润不随之改变</h4>
+      <div class="leg">
+        <span><i style="background:#2e7d32"></i>加工车间营业利润</span>
+        <span><i style="background:#1565c0"></i>全社营业利润</span>
+        <span id="legPt"><i style="background:#f2f8f2;border:1px dashed #9db89d"></i>待你计算</span>
+      </div>
+      <svg class="chart" viewBox="0 0 640 314" role="img" aria-label="横轴为鲜穗内部转移价，车间营业利润随转移价上升而下降，全社营业利润为水平线">
+        <g font-size="10.5" fill="#7d8f7d" text-anchor="end">
+          <text x="64" y="266" id="cy0">40.0</text>
+          <text x="64" y="229" id="cy1">46.0</text>
+          <text x="64" y="192" id="cy2">52.0</text>
+          <text x="64" y="156" id="cy3">58.0</text>
+          <text x="64" y="119" id="cy4">64.0</text>
+          <text x="64" y="82" id="cy5">70.0</text>
+          <text x="64" y="46" id="cy6">76.0</text>
+        </g>
+        <text x="64" y="34" text-anchor="end" font-size="10" fill="#7d8f7d">万元</text>
+        <g stroke="#e3eee3" stroke-width="1">
+          <path d="M72 262 H600"/><path d="M72 225 H600"/><path d="M72 189 H600"/>
+          <path d="M72 152 H600"/><path d="M72 115 H600"/><path d="M72 78 H600"/><path d="M72 42 H600"/>
+        </g>
+        <path d="M72 262 H600" stroke="#9db89d" stroke-width="2"/>
+        <g font-size="11" fill="#5a6b5a" text-anchor="middle">
+          <text x="72" y="284">0.40</text>
+          <text x="178" y="284">0.50</text>
+          <text x="283" y="284">0.60</text>
+          <text x="389" y="284">0.70</text>
+          <text x="494" y="284">0.80</text>
+          <text x="600" y="284">0.90</text>
+          <text x="336" y="305" font-size="10.5">鲜穗内部转移价（元/千克）</text>
+        </g>
+        <!-- 下限标记 -->
+        <g id="cvLowerG">
+          <path d="M120 262 V254" stroke="#8a6d1f" stroke-width="2"/>
+          <text id="cvLowerT" x="120" y="248" text-anchor="middle" font-size="9.5" fill="#8a6d1f">下限</text>
+        </g>
+        <!-- 当前价竖线 -->
+        <path id="cvNow" d="M336 42 V262" stroke="#b0b0b0" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <!-- 折线 -->
+        <polyline id="cvShop" points="72 60 600 220" fill="none" stroke="#2e7d32" stroke-width="2.5"
+                  stroke-dasharray="6 5" opacity=".55"/>
+        <polyline id="cvAll" points="72 248 600 248" fill="none" stroke="#1565c0" stroke-width="2.5"
+                  stroke-dasharray="6 5" opacity=".55"/>
+        <circle id="cvDotS" cx="336" cy="60" r="0" fill="#2e7d32"/>
+        <circle id="cvDotA" cx="336" cy="248" r="0" fill="#1565c0"/>
+        <g font-size="11.5" font-weight="700" text-anchor="middle">
+          <text id="cvLabS" x="336" y="60" fill="#1b5e20">？</text>
+          <text id="cvLabA" x="336" y="248" fill="#1565c0">？</text>
+        </g>
+      </svg>
+      <div class="leg" style="padding-top:0"><span>横轴 0.40—0.90 元/千克；纵轴随数据自动缩放（单位：万元），刻度值以图左标注为准。金色刻度为当前产能状态下的转移价下限。</span></div>
+    </div>
+
+    <div class="mgrid">
+      <div class="mcard" id="mcDiff">
+        <div class="nm">大田组责任成本差异</div>
+        <div class="big q" id="vDiff">？</div>
+        <div class="unit">元</div>
+        <div class="brk">实际责任成本 − 责任预算</div>
+      </div>
+      <div class="mcard" id="mcCm">
+        <div class="nm">车间部门贡献毛益</div>
+        <div class="big q" id="vCm">？</div>
+        <div class="unit">元</div>
+        <div class="brk">收入 − 鲜穗转入 − 加工变动</div>
+      </div>
+      <div class="mcard" id="mcRoi">
+        <div class="nm">全社投资报酬率</div>
+        <div class="big q" id="vRoi">？</div>
+        <div class="unit">%</div>
+        <div class="brk">营业利润 ÷ 经营资产</div>
+      </div>
+      <div class="mcard" id="mcRi">
+        <div class="nm">全社剩余收益</div>
+        <div class="big q" id="vRi">？</div>
+        <div class="unit">元</div>
+        <div class="brk">营业利润 − 经营资产×最低报酬率</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 决策区 ================= -->
+  <section class="card" id="secDecide">
+    <h2>四、算出责任指标 <span class="tag">六问＋加分题，先自己算再提交；系统按 ±0.5% 容差核对</span></h2>
+
+    <div class="q">
+      <div class="qt">第一问：成本中心——<b>大田组的责任成本差异是多少元？（不利为正）</b></div>
+      <div class="qh" id="qhDiff"></div>
+      <div class="fillrow">
+        <input type="text" id="inpDiff" inputmode="decimal" placeholder="责任成本差异" aria-label="大田组责任成本差异">
+        <span class="u">元</span>
+      </div>
+      <div class="fb" id="fbDiff" hidden></div>
+    </div>
+
+    <div class="q">
+      <div class="qt">第二问：成本中心——<b>这项差异里，价格差异与固定成本差异各是多少元？</b></div>
+      <div class="qh" id="qhSplit"></div>
+      <div class="fillrow">
+        <input type="text" id="inpPv" inputmode="decimal" placeholder="价格差异" aria-label="价格差异">
+        <span class="u">元</span>
+        <input type="text" id="inpFv" inputmode="decimal" placeholder="固定成本差异" aria-label="固定成本差异">
+        <span class="u">元</span>
+      </div>
+      <div class="fb" id="fbSplit" hidden></div>
+    </div>
+
+    <div class="q">
+      <div class="qt">第三问：利润中心——<b>加工车间的部门贡献毛益是多少元？</b></div>
+      <div class="qh" id="qhCm"></div>
+      <div class="fillrow">
+        <input type="text" id="inpCm" inputmode="decimal" placeholder="部门贡献毛益" aria-label="部门贡献毛益">
+        <span class="u">元</span>
+      </div>
+      <div class="fb" id="fbCm" hidden></div>
+    </div>
+
+    <div class="q">
+      <div class="qt">第四问：利润中心——<b>加工车间的营业利润是多少元？</b></div>
+      <div class="qh" id="qhOp"></div>
+      <div class="fillrow">
+        <input type="text" id="inpOp" inputmode="decimal" placeholder="车间营业利润" aria-label="加工车间营业利润">
+        <span class="u">元</span>
+      </div>
+      <div class="fb" id="fbOp" hidden></div>
+    </div>
+
+    <div class="q">
+      <div class="qt">第五问：投资中心——<b>全社的投资报酬率是多少？（填百分数，保留两位小数）</b></div>
+      <div class="qh" id="qhRoi"></div>
+      <div class="fillrow">
+        <input type="text" id="inpRoi" inputmode="decimal" placeholder="投资报酬率" aria-label="投资报酬率百分数">
+        <span class="u">%</span>
+      </div>
+      <div class="fb" id="fbRoi" hidden></div>
+    </div>
+
+    <div class="q">
+      <div class="qt">第六问：投资中心——<b>全社的剩余收益是多少元？</b></div>
+      <div class="qh" id="qhRi"></div>
+      <div class="fillrow">
+        <input type="text" id="inpRi" inputmode="decimal" placeholder="剩余收益" aria-label="剩余收益">
+        <span class="u">元</span>
+      </div>
+      <div class="fb" id="fbRi" hidden></div>
+    </div>
+
+    <div class="q">
+      <div class="qt">加分题（8 分，交叉验算）：<b>① 全社营业利润是多少元？② 把转移价提到 0.70 元/千克，车间的营业利润变成多少元？</b></div>
+      <div class="qh">提示：① 全社口径＝收入−大田组实际责任成本−加工变动成本−加工可控固定制费−折旧与分摊管理费−分摊共同固定成本；② 只有“鲜穗转入成本”这一项跟着变，其余不变，全社利润也不会变。</div>
+      <div class="fillrow">
+        <input type="text" id="inpAllOp" inputmode="decimal" placeholder="全社营业利润" aria-label="全社营业利润">
+        <span class="u">元</span>
+        <input type="text" id="inpShop70" inputmode="decimal" placeholder="转移价 0.70 时车间营业利润" aria-label="转移价零点七时车间营业利润">
+        <span class="u">元</span>
+      </div>
+      <div class="fb" id="fbBonus" hidden></div>
+    </div>
+
+    <div class="trynote" id="tryNote">提示：责任预算一定要按“实际交付量”重编，不能拿年初的 10 万件固定预算去比；鲜穗交付量＝产量×单耗，别忘了先把这一格乘出来。加工车间的营业利润要减两次固定成本：可控的与合作社分摊的。投资报酬率的分母是经营资产，不是收入。</div>
+    <div class="submitrow">
+      <button class="btn solid" id="btnSubmit" type="button">提交作答，核对结果</button>
+    </div>
+  </section>
+
+  <!-- ================= 揭晓区 ================= -->
+  <section class="card reveal-anim" id="revealCard" hidden>
+    <h2>五、核对与复盘 <span class="tag">分步过程、三层责任利润、转移价上下限、如果当初</span></h2>
+
+    <div class="resline">
+      <div class="fb" id="resDiff" hidden></div>
+      <div class="fb" id="resSplit" hidden></div>
+      <div class="fb" id="resCm" hidden></div>
+      <div class="fb" id="resOp" hidden></div>
+      <div class="fb" id="resRoi" hidden></div>
+      <div class="fb" id="resRi" hidden></div>
+      <div class="fb" id="resBonus" hidden></div>
+    </div>
+
+    <details class="calc" open>
+      <summary>分步过程一：成本中心——弹性预算怎么重编，差异怎么拆</summary>
+      <div class="cstep"><span class="k">第一步 · 鲜穗交付量</span><span class="f" id="sUseF"></span><span class="v pos" id="sUse"></span><span class="f">千克</span></div>
+      <div class="cstep"><span class="k">第二步 · 责任预算（变动）</span><span class="f" id="sBudVarF"></span><span class="v pos" id="sBudVar"></span><span class="f">元</span></div>
+      <div class="cstep"><span class="k">第三步 · 责任预算合计</span><span class="f" id="sBudF"></span><span class="v pos" id="sBud"></span><span class="f">元</span></div>
+      <div class="cstep"><span class="k">第四步 · 实际责任成本</span><span class="f" id="sActF"></span><span class="v negv" id="sAct"></span><span class="f">元</span></div>
+      <div class="cstep"><span class="k">第五步 · 责任成本差异</span><span class="f" id="sDiffF"></span><span class="v negv" id="sDiff"></span><span class="f">元（不利为正）</span></div>
+      <div class="cstep"><span class="k">差异拆解</span><span class="f">价格差异 <span id="sPv"></span> 元 ＋ 固定成本差异 <span id="sFv"></span> 元 ＋ 用量差异 <span id="sQv"></span> 元（归加工车间，不入本表）</span></div>
+      <div class="callout">为什么要重编预算？<b>年初预算是按 <span id="sQtyShow"></span> 件、5 千克/件编的；实际单耗变成 <span id="sAqShow"></span> 千克/件，交付量跟着变了。</b>拿旧预算去比，多出来的差异里混着“产量”的账，说不清是谁的责任。按实际交付量重编之后，差异只剩两条线：价差（买贵了）与固定成本差（花超了）。<br>还有一条最容易被错记的账：<b>鲜穗耗用量偏离标准 <span id="sQvKg"></span> 千克，折 <span id="sQv2"></span> 元，这一笔不算大田组的责任</b>——它由加工车间的单耗决定，按可控性应记在车间头上。</div>
+    </details>
+
+    <details class="calc" open>
+      <summary>分步过程二：利润中心——三层责任利润怎么一层层剥</summary>
+      <div class="cstep"><span class="k">第一步 · 对外销售收入</span><span class="f" id="sRevF"></span><span class="v pos" id="sRev"></span><span class="f">元</span></div>
+      <div class="cstep"><span class="k">第二步 · 鲜穗转入成本</span><span class="f" id="sSeedF"></span><span class="v negv" id="sSeed"></span><span class="f">元</span></div>
+      <div class="cstep"><span class="k">第三步 · 加工变动成本</span><span class="f" id="sProcF"></span><span class="v negv" id="sProc"></span><span class="f">元</span></div>
+      <div class="cstep"><span class="k">第四步 · 部门贡献毛益</span><span class="f" id="sCmF"></span><span class="v pos" id="sCm"></span><span class="f">元</span></div>
+      <div class="cstep"><span class="k">第五步 · 减可控固定制费</span><span class="f" id="sCtlF"></span><span class="v negv" id="sCtl"></span><span class="f">元 → 可控贡献 <span id="sCtlCm"></span> 元</span></div>
+      <div class="cstep"><span class="k">第六步 · 减分摊共同固定成本</span><span class="f" id="sComF"></span><span class="v negv" id="sCom"></span><span class="f">元</span></div>
+      <div class="cstep"><span class="k">第七步 · 车间营业利润</span><span class="f" id="sOpF"></span><span class="v pos" id="sOp"></span><span class="f">元</span></div>
+      <div class="callout">三层指标的差别，全在“减到哪一层”：<b>销售毛利</b>减完全成本（含分摊的固定制费），<b>部门贡献毛益</b>只减变动成本，<b>营业利润</b>再减可控固定与分摊共同固定。<br>考核车间主任该用哪一层？<b>用营业利润</b>——他管不到合作社分摊来的那 12 万元，但那是他所在中心“占用”的成本，考核时要让他感觉到；而分摊比例是理事会定的，不能因为分摊多就罚他。</div>
+    </details>
+
+    <details class="calc" open>
+      <summary>分步过程三：投资中心——两个指标，一个治不了的病</summary>
+      <div class="cstep"><span class="k">全社营业利润</span><span class="f" id="sAllF"></span><span class="v pos" id="sAll"></span><span class="f">元</span></div>
+      <div class="cstep"><span class="k">经营资产</span><span class="f" id="sTaF"></span><span class="v pos" id="sTa"></span><span class="f">元</span></div>
+      <div class="cstep"><span class="k">投资报酬率</span><span class="f" id="sRoiF"></span><span class="v pos" id="sRoi"></span><span class="f">%</span></div>
+      <div class="cstep"><span class="k">最低要求收益</span><span class="f" id="sMinF"></span><span class="v pos" id="sMin"></span><span class="f">元</span></div>
+      <div class="cstep"><span class="k">剩余收益</span><span class="f" id="sRiF"></span><span class="v pos" id="sRi"></span><span class="f">元</span></div>
+      <div class="callout">全社利润的桥接关系，务必记住这一条：<b>全社营业利润＝车间营业利润＋（转移价收入−大田组实际成本）−未分摊的共同固定成本</b>。本参数下＝<span id="sBridge"></span>。<br>也就是说：大田组这个成本中心一旦“内部赚了钱”（转移价收入高于实际成本），车间报表就同额变差、全社一分不变——<b>这正是转移价只搬利润的算术证据</b>。</div>
+    </details>
+
+    <h2 style="margin-top:16px">三层责任利润对照：同一笔业务，三种口径</h2>
+    <div class="rpwrap">
+    <table class="rev">
+      <thead>
+        <tr><th>口径</th><th>计算式</th><th>金额（元）</th><th>这一层回答什么问题</th></tr>
+      </thead>
+      <tbody id="threeBody"></tbody>
+    </table>
+    </div>
+
+    <h2 style="margin-top:16px">内部转移价格的上下限：有闲置产能与无闲置产能，差在机会成本</h2>
+    <div class="rpwrap">
+    <table class="rev">
+      <thead>
+        <tr><th>产能状态</th><th>转移价下限</th><th>上限</th><th>说明</th></tr>
+      </thead>
+      <tbody id="ptBody"></tbody>
+    </table>
+    </div>
+    <div class="budnote" id="ptNow"></div>
+
+    <h2 style="margin-top:16px">如果当初：三个动作，三种结果</h2>
+    <div class="rpwrap">
+    <table class="rev">
+      <thead>
+        <tr><th>动作</th><th>结果</th><th>说明</th></tr>
+      </thead>
+      <tbody id="whatIfBody"></tbody>
+    </table>
+    </div>
+
+    <div class="ending" id="endingText"></div>
+
+    <div class="scorebox">
+      <span class="sc" id="scoreVal">0</span><span class="u">分</span>
+      <span class="word" id="scoreWord">待改进</span>
+      <span class="best" id="bestVal"></span>
+    </div>
+
+    <div class="cta" style="margin-top:14px">
+      <button class="btn ghost" id="btnRestart" type="button">重新挑战一轮</button>
+    </div>
+  </section>
+
+  <!-- ================= 导出区 ================= -->
+  <section class="card export locked" id="exportCard">
+    <h2>六、带走成果 <span class="tag">经营决策卡 · 五字段</span></h2>
+    <div class="locknote" id="lockNote">完成责任指标核对后，此处解锁，可生成并导出你的经营决策卡。</div>
+    <div id="exportBody" hidden>
+      <label for="inpName">姓名 / 学号（填入后写入决策卡）</label>
+      <input type="text" id="inpName" placeholder="如：屈梦汐 20240123">
+      <label for="inpRisk">风险责任（先看一条示范，再任选一个风险点写你自己的）</label>
+      <div class="risk-demo">示范写法：① 责任归属风险：多耗的鲜穗若记在大田组头上，班组会拒收考核、责任链就断了——由会计芳姐负责按「谁可控谁承担」每月复核责任报告，并把用量差异单列给加工车间。请按「序号 + 风险类别：具体描述——责任人 + 应对措施」的格式，从「责任推诿 / 转移价争议 / 指标短视 / 产能瓶颈 / 资产虚增」中任选一点，写你自己的一条。</div>
+      <textarea id="inpRisk" placeholder="任选一个风险点，写「风险—责任人—应对」。"></textarea>
+      <label for="cardArea">经营决策卡内容（可编辑，导出前请通读一遍）</label>
+      <textarea id="cardArea" aria-label="经营决策卡内容"></textarea>
+      <div class="acts">
+        <button class="btn solid sm" id="btnCopy" type="button">复制决策卡</button>
+        <button class="btn ghost sm" id="btnDownload" type="button">下载为文本文件</button>
+        <button class="btn ghost sm" id="btnRebuild" type="button">按当前参数重建</button>
+      </div>
+      <div class="subcloud" id="subCloud">
+        <div class="subhr"></div>
+        <div class="subttl">提交到教师后台（数据收口）</div>
+        <p class="subint">完成责任指标核对后，可把经营决策卡五字段、你的学号/姓名/班级与得分提交到教师后台，用于批改与统计。</p>
+        <div class="fillrow">
+          <input type="text" id="subStuId" placeholder="学号" aria-label="学号">
+          <input type="text" id="subName" placeholder="姓名" aria-label="姓名">
+          <input type="text" id="subClass" placeholder="班级" aria-label="班级">
+        </div>
+        <div class="acts">
+          <button class="btn solid sm" id="btnSubmitCloud" type="button">提交到教师后台</button>
+        </div>
+        <div class="fb" id="cloudMsg" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">责任会计 · 虚拟仿真实训 第 1 版<br>单文件离线课件，双击即用；案例与数据为教学示例，可按合作社实际调整。</div>
+</div>
+
+<div id="toast" role="status"></div>
+
+
+<script>
+/* ==== CLOUD-SDK-INLINE v1（@tencent-ai/workbuddy-cloud-sdk@dev）==== */
+var WorkBuddyCloud=(()=>{var ie=Object.defineProperty;var _t=Object.getOwnPropertyDescriptor;var Tt=Object.getOwnPropertyNames;var Ot=Object.prototype.hasOwnProperty;var a=(r,e)=>ie(r,"name",{value:e,configurable:!0});var At=(r,e)=>{for(var t in e)ie(r,t,{get:e[t],enumerable:!0})},Rt=(r,e,t,s)=>{if(e&&typeof e=="object"||typeof e=="function")for(let n of Tt(e))!Ot.call(r,n)&&n!==t&&ie(r,n,{get:()=>e[n],enumerable:!(s=_t(e,n))||s.enumerable});return r};var $t=r=>Rt(ie({},"__esModule",{value:!0}),r);var nr={};At(nr,{AuthModule:()=>D,CLOUD_MODULE_PATHS:()=>R,CLOUD_PATH_PREFIX:()=>j,CloudOpenAIError:()=>x,CloudStoragePathError:()=>w,DEFAULT_SIGNED_URL_TTL_SECONDS:()=>ge,LlmModule:()=>M,MAX_SIGNED_URL_TTL_SECONDS:()=>ye,PUBLISHABLE_KEY_HEADER:()=>be,RUNTIME_STORAGE_BUCKET:()=>W,WorkBuddyCloudClient:()=>se,WorkBuddyCloudConfigError:()=>T,WorkBuddyDatabaseModule:()=>J,WorkBuddyStorageBucket:()=>H,WorkBuddyStorageDownload:()=>te,WorkBuddyStorageModule:()=>re,anonymousTokenProvider:()=>oe,createMemoryStorage:()=>ke,createWorkBuddyCloud:()=>vt,getModelCapability:()=>Oe,getModelDisplayName:()=>Te,shouldClearCredentials:()=>Pt});var T=class extends Error{static{a(this,"WorkBuddyCloudConfigError")}constructor(e){super(e),this.name="WorkBuddyCloudConfigError"}};var Ut=/^wbpk_/;function Le(r,e){if(typeof r!="string"||r.trim()==="")throw new T(`${e} is required and must be a non-empty string.`);let t=r.trim(),s;try{s=new URL(t)}catch{throw new T(`${e} must be an absolute URL, received: ${t}`)}if(s.protocol!=="https:"&&s.protocol!=="http:")throw new T(`${e} must use http(s), received protocol: ${s.protocol}`);return t.replace(/\/+$/,"")}a(Le,"normalizeHttpUrl");function It(r){if(r!=null&&r!=="")return Le(r,"endpoint");let e=globalThis.location?.origin;if(typeof e!="string"||e==="")throw new T("endpoint is required outside browsers (no location.origin to fall back to).");return e.replace(/\/+$/,"")}a(It,"resolveEndpoint");function Ct(r){if(typeof r!="string"||r.trim()==="")throw new T("publishableKey is required and must be a non-empty string.");let e=r.trim();if(!Ut.test(e))throw new T('publishableKey must start with "wbpk_".');return e}a(Ct,"normalizePublishableKey");function Lt(r){if(r)return r;if(typeof globalThis.fetch!="function")throw new T("Global fetch is unavailable in this runtime; pass options.fetch explicitly.");return globalThis.fetch.bind(globalThis)}a(Lt,"resolveFetch");function je(r){if(!r||typeof r!="object")throw new T("createWorkBuddyCloud requires publishableKey.");return Object.freeze({endpoint:It(r.endpoint),oauthRelayBaseUrl:r.oauthRelayBaseUrl?Le(r.oauthRelayBaseUrl,"oauthRelayBaseUrl"):"",publishableKey:Ct(r.publishableKey),fetch:Lt(r.fetch)})}a(je,"resolveRuntimeConfig");var be="x-wb-webapp-access-key";function we(r,e){return async(t,s)=>{let n=new Headers(s?.headers);if(n.set(be,r.publishableKey),!n.has("Authorization")){let i=await e();i&&n.set("Authorization",`Bearer ${i}`)}return r.fetch(t,{...s,headers:n})}}a(we,"createCloudFetch");var oe=a(()=>Promise.resolve(void 0),"anonymousTokenProvider");var j="/.cloud",R=Object.freeze({auth:`${j}/auth`,database:`${j}/database/rest`,storage:`${j}/storage`,llm:`${j}/llm`});var jt="workbuddy-cloud.pkce.workbuddy.",Bt="workbuddy-cloud.pkce-done.workbuddy.";function Be(r){let e="";for(let t of r)e+=String.fromCharCode(t);return btoa(e).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}a(Be,"base64UrlEncode");function De(){let r=globalThis.crypto;return typeof r?.getRandomValues=="function"&&typeof r?.subtle?.digest=="function"&&typeof globalThis.btoa=="function"}a(De,"hasWebCrypto");function Ne(){let r=new Uint8Array(32);return globalThis.crypto.getRandomValues(r),Be(r)}a(Ne,"createCodeVerifier");async function Me(r){let e=new TextEncoder().encode(r),t=await globalThis.crypto.subtle.digest("SHA-256",e);return Be(new Uint8Array(t))}a(Me,"computeS256Challenge");var ae=class{static{a(this,"WorkBuddyPkceStore")}verifierKey;consumedKey;constructor(e){this.verifierKey=jt+e,this.consumedKey=Bt+e}usable(){let e=this.storage();if(!e)return!1;try{let t=`${this.verifierKey}.probe`;return e.setItem(t,"1"),e.removeItem(t),!0}catch{return!1}}saveVerifier(e){try{let t=this.storage();return t?(t.setItem(this.verifierKey,e),t.removeItem(this.consumedKey),!0):!1}catch{return!1}}readVerifier(){try{return this.storage()?.getItem(this.verifierKey)??null}catch{return null}}clearVerifier(){try{this.storage()?.removeItem(this.verifierKey)}catch{}}markConsumed(e){try{this.storage()?.setItem(this.consumedKey,e)}catch{}}isConsumed(e){try{return!!e&&this.storage()?.getItem(this.consumedKey)===e}catch{return!1}}storage(){try{return globalThis.sessionStorage??null}catch{return null}}};var b={signUp:"/v1/signup",signIn:"/v1/signin",signInWithProvider:"/v1/signin/with/provider",token:"/v1/token",loginWechat:"/v1/login-wechat",loginWechatWeb:"/v1/login-wechat-web",loginWorkBuddy:"/v1/login-workbuddy",loginWorkBuddyMiniProgram:"/v1/login-workbuddy-miniprogram",signOut:"/v1/user/signout",userMe:"/v1/user/me",verification:"/v1/verification",verificationVerify:"/v1/verification/verify",resetPassword:"/v1/reset",sudo:"/v1/user/sudo",userPassword:"/v1/user/password"};function Se(r,e){let t=r??{},s=typeof t.access_token=="string"?t.access_token:"";if(!s)throw Mt("response has no access_token");let n=typeof t.refresh_token=="string"?t.refresh_token:"",i=typeof t.expires_in=="number"?t.expires_in:0;return{accessToken:s,refreshToken:n,expiresAt:e+i*1e3,user:Dt(t)}}a(Se,"parseSession");function Dt(r){let e=r.is_anonymous===!0;return{id:typeof r.sub=="string"?r.sub:"",name:O(r.name),avatarUrl:O(r.avatar_url),isAnonymous:e,raw:r}}a(Dt,"userFromSessionPayload");function Fe(r){let e=r??{},t=typeof e.sub=="string"?e.sub:typeof e.uid=="string"?e.uid:"",s=e.user_metadata??{};return{id:t,email:O(e.email)??O(s.email),phone:O(e.phone_number)??O(e.phone),name:O(e.name),avatarUrl:O(e.avatar_url),isAnonymous:e.is_anonymous===!0||e.scope==="anonymous",raw:e}}a(Fe,"parseUser");function O(r){return typeof r=="string"&&r!==""?r:void 0}a(O,"pickString");function qe(r,e){let t=e??{},s=typeof t.error=="string"?t.error:void 0,n=O(t.error_description)??O(t.message)??O(t.msg)??`HTTP ${r}`;return{kind:Nt(r,s),message:n,status:r,code:s,cause:e}}a(qe,"normalizeHttpError");function Nt(r,e){if(e==="invalid_grant")return"unauthenticated";switch(r){case 400:return"invalid-request";case 401:return"unauthenticated";case 403:return"permission-denied";case 404:return"not-found";case 429:return"rate-limited";case 501:return"unimplemented";case 503:return"backend-unavailable";default:return r>=500?"backend-unavailable":"unknown"}}a(Nt,"errorKind");function K(r){return{kind:"network",message:`request failed before a response was received: ${r instanceof Error?r.message:String(r)}`,status:0,cause:r}}a(K,"normalizeNetworkError");function Mt(r){let e=new Error(`workbuddy-cloud auth: ${r}`);return e.kind="unknown",e.status=0,e}a(Mt,"sessionShapeError");var ce=class{static{a(this,"SessionManager")}store;refresh;emit;isCredentialsRejected;now;inflight=null;signOutEpoch=0;lastFailure=null;constructor(e){this.store=e.store,this.refresh=e.refresh,this.emit=e.emit,this.isCredentialsRejected=e.isCredentialsRejected,this.now=e.now??Date.now}peek(){return this.store.read()}async ensure(){let e=this.store.read();return e?this.isExpiring(e)?e.refreshToken?this.refreshOnce(e):this.abandon():e:null}async forceRefresh(){let e=this.store.read();return e?.refreshToken?this.refreshOnce(e,{ignoreCooldown:!0}):null}commitSignIn(e){return this.lastFailure=null,this.store.write(e),this.emit("SIGNED_IN",e),e}commitUserUpdate(e){return this.store.write(e),this.emit("USER_UPDATED",e),e}clear(){this.signOutEpoch+=1,this.lastFailure=null,this.inflight=null,this.store.clear(),this.emit("SIGNED_OUT",null)}isExpiring(e){return typeof e.expiresAt!="number"?!0:e.expiresAt-this.now()<9e4}refreshOnce(e,t={}){if(this.inflight)return this.inflight;if(!t.ignoreCooldown&&this.inCooldown(e.refreshToken))return Promise.resolve(null);let s=this.doRefresh(e).finally(()=>{this.inflight=null});return this.inflight=s,s}inCooldown(e){let t=this.lastFailure;return t!==null&&t.token===e&&this.now()-t.at<6e4}async doRefresh(e){let t=this.signOutEpoch,s=e.refreshToken,n;try{n=await this.refresh(s)}catch(o){return this.onRefreshFailed(s,o)}if(this.signOutEpoch!==t)return this.store.clear(),null;let i=this.store.read();return i&&i.refreshToken!==s?i:(this.lastFailure=null,this.store.write(n),this.emit("TOKEN_REFRESHED",n),n)}onRefreshFailed(e,t){return this.isCredentialsRejected(t)?this.abandon():(this.lastFailure={token:e,at:this.now()},null)}abandon(){return this.store.clear(),this.lastFailure=null,this.emit("SIGNED_OUT",null),null}};var Ft="workbuddy-cloud.session.";function ke(){let r=new Map;return{getItem:a(e=>r.get(e)??null,"getItem"),setItem:a((e,t)=>{r.set(e,t)},"setItem"),removeItem:a(e=>{r.delete(e)},"removeItem")}}a(ke,"createMemoryStorage");function We(r){if(r)return r;try{let e="__workbuddy_probe__";return globalThis.localStorage.setItem(e,"1"),globalThis.localStorage.removeItem(e),globalThis.localStorage}catch{return ke()}}a(We,"resolveStorage");var ue=class{static{a(this,"SessionStore")}storage;key;constructor(e,t){this.storage=e,this.key=Ft+t}read(){let e;try{e=this.storage.getItem(this.key)}catch{return null}if(!e)return null;try{let t=JSON.parse(e);return qt(t)?t:this.discard()}catch{return this.discard()}}write(e){try{this.storage.setItem(this.key,JSON.stringify(e))}catch{}}clear(){try{this.storage.removeItem(this.key)}catch{}}discard(){return this.clear(),null}};function qt(r){if(!r||typeof r!="object")return!1;let e=r;return typeof e.accessToken=="string"&&e.accessToken!==""&&typeof e.refreshToken=="string"&&typeof e.expiresAt=="number"&&!!e.user&&typeof e.user=="object"}a(qt,"isStoredSession");function B(r,e){let t=r.email??"",s=r.phone??"";return!!t==!!s?{data:null,error:{kind:"invalid-request",message:`${e} requires exactly one of email or phone`,status:0}}:{data:t?{kind:"email",value:t,username:t}:{kind:"phone",value:s,username:Wt(s)},error:null}}a(B,"resolveAuthIdentifier");function Wt(r){let t=r.replace(/\D/g,"");return t.startsWith("0086")?t=t.slice(4):t.startsWith("86")&&t.length===13&&(t=t.slice(2)),/^1\d{10}$/.test(t)?`+86 ${t}`:r}a(Wt,"normalizePhone");var He="wx907c65e5e107ddcf",Ht="subpackages/secondary/oauth-authorize/index";var de=class{static{a(this,"WorkBuddyMiniProgramAuth")}storage;platform;exchange;key;starting;exchanges=new Map;constructor(e,t,s,n){this.storage=t,this.platform=s,this.exchange=n,this.key=`workbuddy-cloud.miniprogram-workbuddy.${e}`}async signIn(e){if(this.starting)return this.starting;let t=this.start(e);this.starting=t;try{return await t}finally{this.starting=void 0}}async start(e){if(typeof e?.redirectPath!="string"||!e.redirectPath.trim())return P("invalid_request","WorkBuddy login requires redirectPath");let t=this.platform.applicationId;if(typeof t!="string"||!t.trim())return P("invalid_request","WorkBuddy login requires publicConfig.workBuddyOAuthClientId");try{let s=this.platform.getEnvVersion?.(),n=await this.platform.createState(),i={state:n,appId:He,expiresAt:Date.now()+6e5},o=JSON.stringify(i);if(this.storage.setItem(this.key,o),this.storage.getItem(this.key)!==o)return P("storage_unavailable","Could not persist WorkBuddy login; sign in again");let c=await this.platform.navigate({appId:He,path:`${Ht}?client_id=${encodeURIComponent(t)}&redirect_uri=${encodeURIComponent(e.redirectPath)}&state=${encodeURIComponent(n)}`+(s?`&envVersion=${s}`:""),envVersion:"release"});return c.error&&this.storage.removeItem(this.key),c}catch(s){return P("miniprogram_login_failed",xe(s))}}async handleCallback(e){let t=e?.referrerInfo,s=Ke(t?.extraData);if(!s||!s.code&&!s.error)return{data:null,error:null};let n=typeof s.state=="string"?this.exchanges.get(s.state):void 0;if(n)return t?.appId===n.appId?n.task:P("invalid_request","WorkBuddy callback does not match the login source");let i;try{i=this.readPending()}catch(c){return P("storage_unavailable",xe(c))}if(!i)return{data:null,error:null};if(typeof s.state!="string"||!s.state)return P("invalid_request","WorkBuddy callback requires state");if(t?.appId!==i.appId||s.state!==i.state)return P("invalid_request","WorkBuddy callback does not match the login source or state");if(!(typeof s.code=="string"&&s.code)&&!(typeof s.error=="string"&&s.error))return P("invalid_request","WorkBuddy callback has no authorization code");if(!s.error&&(typeof s.redirect_uri!="string"||!s.redirect_uri.trim()))return P("invalid_request","WorkBuddy callback requires redirect_uri");try{if(this.storage.removeItem(this.key),this.storage.getItem(this.key)!==null)return P("storage_unavailable","Could not consume WorkBuddy login; sign in again")}catch(c){return P("storage_unavailable",xe(c))}if(i.expiresAt<=Date.now())return P("invalid_grant","WorkBuddy login expired; sign in again","unauthenticated");if(s.error)return P(String(s.error),typeof s.error_description=="string"?s.error_description:"WorkBuddy authorization was not completed","permission-denied");let o=this.exchange({code:s.code,state:i.state,shortlink:s.redirect_uri});this.exchanges.set(i.state,{appId:i.appId,task:o});try{return await o}finally{this.exchanges.delete(i.state)}}readPending(){let e=this.storage.getItem(this.key);if(!e)return null;let t=Ke(JSON.parse(e));if(!t||typeof t.state!="string"||typeof t.appId!="string"||typeof t.expiresAt!="number")throw new Error("Invalid saved WorkBuddy login; sign in again");return t}};function Ke(r){return r!==null&&typeof r=="object"&&!Array.isArray(r)?r:null}a(Ke,"record");function P(r,e,t="invalid-request"){return{data:null,error:{kind:t,code:r,message:e,status:0}}}a(P,"failure");function xe(r){return r instanceof Error?r.message:String(r)}a(xe,"describe");var Ge=200;function Je(r,e){let t=Array.from(r);return t.length<=e?r:`${t.slice(0,e).join("")}\u2026`}a(Je,"truncateMessage");function Ee(r){let e=r.get("error");if(!e)return null;let t=r.get("error_description"),s=t?`oauth provider rejected the request: ${e}: ${t}`:`oauth provider rejected the request: ${e}`;return Je(s,Ge)}a(Ee,"oauthProviderRejectMessage");var D=class{static{a(this,"AuthModule")}fetch;baseUrl;sessions;storage;oauthRelayBaseUrl;workBuddyPkce;workBuddyMiniProgram;workBuddyExchanges=new Map;listeners=new Map;nextListenerId=1;constructor(e,t,s={}){this.fetch=t,this.baseUrl=`${e.endpoint}${R.auth}`,this.oauthRelayBaseUrl=e.oauthRelayBaseUrl,this.storage=We(s.storage),this.workBuddyPkce=new ae(e.publishableKey),this.sessions=new ce({store:new ue(this.storage,e.publishableKey),refresh:a(n=>this.exchangeRefreshHandle(n),"refresh"),emit:a((n,i)=>this.notify(n,i),"emit"),isCredentialsRejected:a(n=>le(n)&&Ve(n),"isCredentialsRejected")}),s.workBuddyMiniProgram&&(this.workBuddyMiniProgram=new de(e.publishableKey,this.storage,s.workBuddyMiniProgram,n=>this.postForSession(b.loginWorkBuddyMiniProgram,n)))}async getAccessToken(){return(await this.sessions.ensure())?.accessToken}async signInWithWorkBuddyMiniProgram(e){return this.workBuddyMiniProgram?this.workBuddyMiniProgram.signIn(e):h({kind:"unimplemented",status:0,message:"Use createMiniProgramWorkBuddyCloud for WorkBuddy mini program login"})}async handleWorkBuddyMiniProgramCallback(e){return this.workBuddyMiniProgram?this.workBuddyMiniProgram.handleCallback(e):h({kind:"unimplemented",status:0,message:"Use createMiniProgramWorkBuddyCloud for WorkBuddy mini program login"})}async signInWithPassword(e){if(!e.password)return h(p("signInWithPassword requires a password"));let t=B(e,"signInWithPassword");return t.error?h(t.error):this.postForSession(b.signIn,{username:t.data.username,password:e.password})}async signInWithWechat(e,t){return e?t?this.postForSession(b.loginWechat,{code:e,appid:t}):h(p("signInWithWechat requires appid")):h(p("signInWithWechat requires code"))}async signUp(e){let t=B(e,"signUp");if(t.error)return h(t.error);if(!e.verificationToken)return h(p("signUp requires a verificationToken; run sendOtp + verifyOtp first (the provider rejects username+password-only signup)"));let s={verification_token:e.verificationToken};return t.data.kind==="phone"?s.phone_number=t.data.username:s.email=t.data.username,e.password&&(s.password=e.password),this.postForSession(b.signUp,s)}async sendOtp(e){let t=B(e,"sendOtp");if(t.error)return h(t.error);let s={};t.data.kind==="phone"?(s.phone_number=t.data.username,s.target="ANY"):(s.email=t.data.username,s.usage="email",e.emailRedirectTo&&(s.email_redirect_to=e.emailRedirectTo));let n=await this.request(b.verification,{method:"POST",body:s});if(n.error)return h(n.error);let i=n.data??{},o=typeof i.verification_id=="string"?i.verification_id:"";return o?S({verificationId:o,isExistingUser:i.is_user===!0}):h(p("provider returned no verification_id"))}async signInWithOtp(e){let t=B(e,"signInWithOtp");if(t.error)return h(t.error);let s=await this.sendOtp(e);if(s.error)return h(s.error);let{verificationId:n,isExistingUser:i}=s.data,o=t.data.kind==="phone"?{phone:t.data.username}:{email:t.data.username};return S({verificationId:n,isExistingUser:i,isUser:i,verify:a(({token:c,password:u})=>this.verifyOtp({verificationId:n,token:c,...o,isExistingUser:i,password:u}),"verify")})}async verifyOtp(e){let t=B(e,"verifyOtp");if(t.error)return h(t.error);if(!e.verificationId||!e.token)return h(p("verifyOtp requires verificationId and token"));let s=await this.request(b.verificationVerify,{method:"POST",body:{verification_id:e.verificationId,verification_code:e.token}});if(s.error)return h(s.error);let n=s.data??{},i=typeof n.verification_token=="string"?n.verification_token:"";if(!i)return h(p("provider returned no verification_token"));if(e.isExistingUser)return this.postForSession(b.signIn,{username:t.data.username,verification_token:i});let o=t.data.kind==="phone"?{phone:t.data.value,password:e.password}:{email:t.data.value,password:e.password};return this.signUp({...o,verificationToken:i})}async signInWithOAuth(e){if(!this.oauthRelayBaseUrl)return h(p("signInWithOAuth requires oauthRelayBaseUrl"));if(e.provider!=="google"&&e.provider!=="wechat"&&e.provider!=="workbuddy")return h(p("\u5F53\u524D SDK \u4E0D\u652F\u6301\u8BE5\u767B\u5F55\u65B9\u5F0F\uFF0C\u8BF7\u68C0\u67E5 SDK \u7248\u672C\u4E0E\u767B\u5F55\u914D\u7F6E\u3002"));let t=e.redirectTo??zt();return t?this.startRelayOAuth(e,t):h(p("signInWithOAuth requires redirectTo outside a browser environment"))}parseCallbackQuery(e){try{let t=/^https?:\/\//i.test(e)?new URL(e).search:e;return S(new URLSearchParams(t))}catch{return h(p("oauth callback URL is invalid"))}}async handleOAuthCallback(e){let t=this.parseCallbackQuery(e??ve());if(t.error||!t.data)return h(t.error??p("oauth callback URL is invalid"));let s=t.data,n=Ee(s);if(n)return h({kind:"unauthenticated",message:n,status:0});let i=s.get("code");if(!i)return S(null);let o=s.get("state")??"";if(!o)return h(p("oauth callback requires state"));let c=s.get("provider_id");if(c!=="custom-oauth")return h(p("oauth callback requires provider_id=custom-oauth"));let u={provider_id:c,provider_code:i,state:o,provider_params:{state:o}};return this.postForSession(b.signInWithProvider,u)}async handleWechatWebCallback(e){let t=this.parseCallbackQuery(e??ve());if(t.error||!t.data)return h(t.error??p("oauth callback URL is invalid"));let s=t.data,n=Ee(s);if(n)return h({kind:"unauthenticated",message:n,status:0});let i=s.get("code");if(!i)return S(null);let o=s.get("state")??"";if(!o)return h(p("oauth callback requires state"));let c=s.get("provider");return c&&c!=="wechat"?h(p("wechat callback requires provider=wechat")):s.get("provider_id")==="custom-oauth"?h(p("wechat callback must not use provider_id=custom-oauth")):this.postForSession(b.loginWechatWeb,{code:i,state:o})}async handleWorkBuddyCallback(e){let t=this.parseCallbackQuery(e??ve());if(t.error||!t.data)return h(t.error??p("oauth callback URL is invalid"));let s=t.data,n=s.get("provider");if(n&&n!=="workbuddy")return S(null);let i=Ee(s);if(i)return this.workBuddyPkce.clearVerifier(),h({kind:"unauthenticated",message:i,status:0});let o=s.get("code");if(!o)return S(null);let c=s.get("state")??"";if(!c)return h(p("workbuddy callback requires state"));if(s.get("provider_id")==="custom-oauth")return h(p("workbuddy callback must not use provider_id=custom-oauth"));if(this.workBuddyPkce.isConsumed(c))return S(null);let u=this.workBuddyExchanges.get(c);if(u)return u;let d=this.workBuddyPkce.readVerifier();if(!d)return h(p("workbuddy callback has no local PKCE verifier; sign in again in this tab"));this.workBuddyPkce.clearVerifier();let l=this.exchangeWorkBuddyCode(o,c,d);this.workBuddyExchanges.set(c,l);try{return await l}finally{this.workBuddyExchanges.delete(c)}}async exchangeWorkBuddyCode(e,t,s){let n=await this.postForSession(b.loginWorkBuddy,{code:e,state:t,code_verifier:s});return n.data&&this.workBuddyPkce.markConsumed(t),n}async resetPasswordForEmail(e){if(!e)return h(p("resetPasswordForEmail requires email"));let t=await this.request(b.verification,{method:"POST",body:{email:e,usage:"PASSWORD_RESET",target:"USER"}});if(t.error)return h(t.error);let s=t.data??{},n=typeof s.verification_id=="string"?s.verification_id:"";return n?S({updateUser:a(async({nonce:i,password:o})=>{let c=await this.request(b.verificationVerify,{method:"POST",body:{verification_id:n,verification_code:i}});if(c.error)return h(c.error);let u=c.data??{},d=typeof u.verification_token=="string"?u.verification_token:"";if(!d)return h(p("provider returned no verification_token"));let l=await this.request(b.resetPassword,{method:"POST",body:{email:e,new_password:o,verification_token:d}});if(l.error)return h(l.error);let f=await this.signInWithPassword({email:e,password:o});return f.error||this.notify("PASSWORD_RECOVERY",f.data),f},"updateUser")}):h(p("provider returned no verification_id"))}async resetPasswordForOld(e){let t=await this.getAccessToken();if(!t)return h({kind:"unauthenticated",message:"no active session",status:0});let s=await this.request(b.sudo,{method:"POST",token:t,body:{password:e.oldPassword}});if(s.error)return h(s.error);let n=s.data??{},i=typeof n.sudo_token=="string"?n.sudo_token:"";if(!i)return h(p("provider returned no sudo_token"));let o=await this.request(b.userPassword,{method:"PATCH",token:t,body:{sudo_token:i,new_password:e.newPassword}});if(o.error)return h(o.error);let c=await this.getSession();return c.data?(this.notify("USER_UPDATED",c.data),S(c.data)):h(c.error??{kind:"unauthenticated",message:"no active session",status:0})}async getSession(){try{return S(await this.sessions.ensure())}catch(e){return h(le(e)?e:K(e))}}async refreshSession(){try{return S(await this.sessions.forceRefresh())}catch(e){return h(le(e)?e:K(e))}}async getUser(){let e=await this.getAccessToken();if(!e)return h({kind:"unauthenticated",message:"no active session",status:0});let t=await this.request(b.userMe,{method:"GET",token:e});return t.error?(Ve(t.error)&&this.sessions.clear(),h(t.error)):S(Fe(t.data))}async signOut(){let e=this.sessions.peek();return e?.accessToken&&await this.request(b.signOut,{method:"POST",body:{},token:e.accessToken}),this.sessions.clear(),S(null)}onAuthStateChange(e){let t=this.nextListenerId++;return this.listeners.set(t,e),ze(e,"INITIAL_SESSION",this.sessions.peek()),()=>{this.listeners.delete(t)}}async startRelayOAuth(e,t){let s;try{s=new URL(t)}catch{return h(p("signInWithOAuth requires an absolute redirectTo URL"))}let n=new URL(`${this.oauthRelayBaseUrl}/authorize`);if(n.searchParams.set("provider",e.provider),n.searchParams.set("callback_url",s.toString()),e.provider==="workbuddy"){let i=await this.createWorkBuddyProof();if(i.error||!i.data)return h(i.error??p("signInWithOAuth could not create PKCE"));n.searchParams.set("code_challenge",i.data),n.searchParams.set("code_challenge_method","S256")}return S({url:n.toString()})}async createWorkBuddyProof(){if(!De())return h(p("workbuddy sign-in requires WebCrypto; it is unavailable in this runtime (an insecure http:// origin disables it \u2014 serve the app over https)"));if(!this.workBuddyPkce.usable())return h(p("workbuddy sign-in requires sessionStorage to keep the PKCE verifier across the redirect; it is unavailable in this runtime"));let e,t;try{e=Ne(),t=await Me(e)}catch(s){return h(p(`workbuddy sign-in could not create a PKCE proof: ${Kt(s)}`))}return this.workBuddyPkce.saveVerifier(e)?S(t):h(p("workbuddy sign-in could not persist the PKCE verifier"))}async exchangeRefreshHandle(e){let t=await this.request(b.token,{method:"POST",body:{grant_type:"refresh_token",refresh_token:e}});if(t.error)throw t.error;return Se(t.data,Date.now())}async postForSession(e,t,s={}){let n=await this.request(e,{method:"POST",body:t,headers:s.headers});if(n.error)return h(n.error);try{return S(this.sessions.commitSignIn(Se(n.data,Date.now())))}catch(i){return h(le(i)?i:K(i))}}async request(e,t){let s={...t.headers};t.body!==void 0&&(s["Content-Type"]="application/json"),t.token&&(s.Authorization=`Bearer ${t.token}`);let n;try{n=await this.fetch(this.baseUrl+e,{method:t.method,headers:s,body:t.body===void 0?void 0:JSON.stringify(t.body)})}catch(o){return h(K(o))}let i=await Vt(n);return n.ok?S(i):h(qe(n.status,i))}notify(e,t){for(let s of this.listeners.values())ze(s,e,t)}};function S(r){return{data:r,error:null}}a(S,"ok");function h(r){return{data:null,error:r}}a(h,"fail");function p(r){return{kind:"invalid-request",message:r,status:0}}a(p,"badRequest");function Kt(r){return Je(r instanceof Error?r.message:String(r),Ge)}a(Kt,"describeError");function le(r){return!!r&&typeof r=="object"&&typeof r.kind=="string"}a(le,"isCloudError");function Ve(r){return r.kind==="unauthenticated"||r.code==="invalid_grant"}a(Ve,"rejectedCredentials");async function Vt(r){let e=await r.text();if(!e)return null;try{return JSON.parse(e)}catch{return{message:e}}}a(Vt,"readBody");function ze(r,e,t){try{r(e,t)}catch{}}a(ze,"safeInvoke");function zt(){let r=globalThis.location;return r?r.origin+r.pathname:""}a(zt,"currentPageUrl");function ve(){return globalThis.location?.search??""}a(ve,"currentPageSearch");var Pe=a(r=>Math.min(1e3*2**r,3e4),"getRetryDelay"),Ye=[520,503],_e=["GET","HEAD","OPTIONS"];var I=class extends Error{static{a(this,"PostgrestError")}details;hint;code;constructor(e){super(e.message),this.name="PostgrestError",this.details=e.details,this.hint=e.hint,this.code=e.code}toJSON(){return{name:this.name,message:this.message,details:this.details,hint:this.hint,code:this.code}}};function Xe(r,e){return new Promise(t=>{if(e?.aborted){t();return}let s=setTimeout(()=>{e?.removeEventListener("abort",n),t()},r);function n(){clearTimeout(s),t()}a(n,"onAbort"),e?.addEventListener("abort",n)})}a(Xe,"sleep");function Gt(r,e,t,s){return!(!s||t>=3||!_e.includes(r)||!Ye.includes(e))}a(Gt,"shouldRetry");var V=class{static{a(this,"PostgrestBuilder")}method;url;headers;schema;body;shouldThrowOnError=!1;signal;fetch;isMaybeSingle;shouldStripNulls;urlLengthLimit;retryEnabled=!0;constructor(e){this.method=e.method,this.url=e.url,this.headers=new Headers(e.headers),this.schema=e.schema,this.body=e.body,this.shouldThrowOnError=e.shouldThrowOnError??!1,this.signal=e.signal,this.isMaybeSingle=e.isMaybeSingle??!1,this.shouldStripNulls=e.shouldStripNulls??!1,this.urlLengthLimit=e.urlLengthLimit??8e3,this.retryEnabled=e.retry??!0,e.fetch?this.fetch=e.fetch:this.fetch=fetch}throwOnError(){return this.shouldThrowOnError=!0,this}stripNulls(){if(this.headers.get("Accept")==="text/csv")throw new Error("stripNulls() cannot be used with csv()");return this.shouldStripNulls=!0,this}setHeader(e,t){return this.headers=new Headers(this.headers),this.headers.set(e,t),this}retry(e){return this.retryEnabled=e,this}then(e,t){if(this.schema===void 0||(["GET","HEAD"].includes(this.method)?this.headers.set("Accept-Profile",this.schema):this.headers.set("Content-Profile",this.schema)),this.method!=="GET"&&this.method!=="HEAD"&&this.headers.set("Content-Type","application/json"),this.shouldStripNulls){let o=this.headers.get("Accept");o==="application/vnd.pgrst.object+json"?this.headers.set("Accept","application/vnd.pgrst.object+json;nulls=stripped"):(!o||o==="application/json")&&this.headers.set("Accept","application/vnd.pgrst.array+json;nulls=stripped")}let s=this.fetch,i=a(async()=>{let o=0;for(;;){let c={};this.headers.forEach((d,l)=>{c[l]=d}),o>0&&(c["X-Retry-Count"]=String(o));let u;try{u=await s(this.url.toString(),{method:this.method,headers:c,body:JSON.stringify(this.body,(d,l)=>typeof l=="bigint"?l.toString():l),signal:this.signal})}catch(d){if(d?.name==="AbortError"||d?.code==="ABORT_ERR"||!_e.includes(this.method))throw d;if(this.retryEnabled&&o<3){let l=Pe(o);o++,await Xe(l,this.signal);continue}throw d}if(Gt(this.method,u.status,o,this.retryEnabled)){let d=u.headers?.get("Retry-After")??null,l=d!==null?Math.max(0,parseInt(d,10)||0)*1e3:Pe(o);await u.text(),o++,await Xe(l,this.signal);continue}return await this.processResponse(u)}},"executeWithRetry")();return this.shouldThrowOnError||(i=i.catch(o=>{let c="",u="",d="",l=o?.cause;if(l){let g=l?.message??"",y=l?.code??"";c=`${o?.name??"FetchError"}: ${o?.message}`,c+=`
+
+Caused by: ${l?.name??"Error"}: ${g}`,y&&(c+=` (${y})`),l?.stack&&(c+=`
+${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name==="AbortError"||o?.code==="ABORT_ERR"?(d="",u="Request was aborted (timeout or manual cancellation)",f>this.urlLengthLimit&&(u+=`. Note: Your request URL is ${f} characters, which may exceed server limits. If selecting many fields, consider using views. If filtering with large arrays (e.g., .in('id', [many IDs])), consider using an RPC function to pass values server-side.`)):(l?.name==="HeadersOverflowError"||l?.code==="UND_ERR_HEADERS_OVERFLOW")&&(d="",u="HTTP headers exceeded server limits (typically 16KB)",f>this.urlLengthLimit&&(u+=`. Your request URL is ${f} characters. If selecting many fields, consider using views. If filtering with large arrays (e.g., .in('id', [200+ IDs])), consider using an RPC function instead.`)),{success:!1,error:{message:`${o?.name??"FetchError"}: ${o?.message}`,details:c,hint:u,code:d},data:null,count:null,status:0,statusText:""}})),i.then(e,t)}async processResponse(e){let t=null,s=null,n=null,i=e.status,o=e.statusText;if(e.ok){if(this.method!=="HEAD"){let d=await e.text();if(d!=="")if(this.headers.get("Accept")==="text/csv")s=d;else if(this.headers.get("Accept")&&this.headers.get("Accept")?.includes("application/vnd.pgrst.plan+text"))s=d;else try{s=JSON.parse(d)}catch{if(t={message:d},s=null,this.shouldThrowOnError)throw new I({message:d,details:"",hint:"",code:""})}}let c=this.headers.get("Prefer")?.match(/count=(exact|planned|estimated)/),u=e.headers.get("content-range")?.split("/");if(c&&u&&u.length>1&&(n=parseInt(u[1])),this.isMaybeSingle&&Array.isArray(s))if(s.length>1){if(t={code:"PGRST116",details:`Results contain ${s.length} rows, application/vnd.pgrst.object+json requires 1 row`,hint:null,message:"JSON object requested, multiple (or no) rows returned"},s=null,n=null,i=406,o="Not Acceptable",this.shouldThrowOnError)throw new I({...t,hint:t.hint??""})}else s.length===1?s=s[0]:s=null}else{let c=await e.text();try{t=JSON.parse(c),Array.isArray(t)&&e.status===404&&(s=[],t=null,i=200,o="OK")}catch{e.status===404&&c===""?(i=204,o="No Content"):t={message:c}}if(t&&this.shouldThrowOnError)throw new I(t)}return{success:t===null,error:t,data:s,count:n,status:i,statusText:o}}returns(){return this}overrideTypes(){return this}};var z=class extends V{static{a(this,"PostgrestTransformBuilder")}throwOnError(){return super.throwOnError()}select(e){let t=!1,s=(e??"*").split("").map(n=>/\s/.test(n)&&!t?"":(n==='"'&&(t=!t),n)).join("");return this.url.searchParams.set("select",s),this.headers.append("Prefer","return=representation"),this}order(e,{ascending:t=!0,nullsFirst:s,foreignTable:n,referencedTable:i=n}={}){let o=i?`${i}.order`:"order",c=this.url.searchParams.get(o);return this.url.searchParams.set(o,`${c?`${c},`:""}${e}.${t?"asc":"desc"}${s===void 0?"":s?".nullsfirst":".nullslast"}`),this}limit(e,{foreignTable:t,referencedTable:s=t}={}){let n=typeof s>"u"?"limit":`${s}.limit`;return this.url.searchParams.set(n,`${e}`),this}range(e,t,{foreignTable:s,referencedTable:n=s}={}){let i=typeof n>"u"?"offset":`${n}.offset`,o=typeof n>"u"?"limit":`${n}.limit`;return this.url.searchParams.set(i,`${e}`),this.url.searchParams.set(o,`${t-e+1}`),this}abortSignal(e){return this.signal=e,this}single(){return this.headers.set("Accept","application/vnd.pgrst.object+json"),this}maybeSingle(){return this.isMaybeSingle=!0,this}csv(){return this.headers.set("Accept","text/csv"),this}geojson(){return this.headers.set("Accept","application/geo+json"),this}explain({analyze:e=!1,verbose:t=!1,settings:s=!1,buffers:n=!1,wal:i=!1,format:o="text"}={}){let c=[e?"analyze":null,t?"verbose":null,s?"settings":null,n?"buffers":null,i?"wal":null].filter(Boolean).join("|"),u=this.headers.get("Accept")??"application/json";return this.headers.set("Accept",`application/vnd.pgrst.plan+${o}; for="${u}"; options=${c};`),o==="json"?this:this}rollback(){return this.headers.append("Prefer","tx=rollback"),this}returns(){return this}maxAffected(e){return this.headers.append("Prefer","handling=strict"),this.headers.append("Prefer",`max-affected=${e}`),this}};var Ze=new RegExp("[,()]"),A=class extends z{static{a(this,"PostgrestFilterBuilder")}throwOnError(){return super.throwOnError()}eq(e,t){return this.url.searchParams.append(e,`eq.${t}`),this}neq(e,t){return this.url.searchParams.append(e,`neq.${t}`),this}gt(e,t){return this.url.searchParams.append(e,`gt.${t}`),this}gte(e,t){return this.url.searchParams.append(e,`gte.${t}`),this}lt(e,t){return this.url.searchParams.append(e,`lt.${t}`),this}lte(e,t){return this.url.searchParams.append(e,`lte.${t}`),this}like(e,t){return this.url.searchParams.append(e,`like.${t}`),this}likeAllOf(e,t){return this.url.searchParams.append(e,`like(all).{${t.join(",")}}`),this}likeAnyOf(e,t){return this.url.searchParams.append(e,`like(any).{${t.join(",")}}`),this}ilike(e,t){return this.url.searchParams.append(e,`ilike.${t}`),this}ilikeAllOf(e,t){return this.url.searchParams.append(e,`ilike(all).{${t.join(",")}}`),this}ilikeAnyOf(e,t){return this.url.searchParams.append(e,`ilike(any).{${t.join(",")}}`),this}regexMatch(e,t){return this.url.searchParams.append(e,`match.${t}`),this}regexIMatch(e,t){return this.url.searchParams.append(e,`imatch.${t}`),this}is(e,t){return this.url.searchParams.append(e,`is.${t}`),this}isDistinct(e,t){return this.url.searchParams.append(e,`isdistinct.${t}`),this}in(e,t){let s=Array.from(new Set(t)).map(n=>typeof n=="string"&&Ze.test(n)?`"${n}"`:`${n}`).join(",");return this.url.searchParams.append(e,`in.(${s})`),this}notIn(e,t){let s=Array.from(new Set(t)).map(n=>typeof n=="string"&&Ze.test(n)?`"${n}"`:`${n}`).join(",");return this.url.searchParams.append(e,`not.in.(${s})`),this}contains(e,t){return typeof t=="string"?this.url.searchParams.append(e,`cs.${t}`):Array.isArray(t)?this.url.searchParams.append(e,`cs.{${t.join(",")}}`):this.url.searchParams.append(e,`cs.${JSON.stringify(t)}`),this}containedBy(e,t){return typeof t=="string"?this.url.searchParams.append(e,`cd.${t}`):Array.isArray(t)?this.url.searchParams.append(e,`cd.{${t.join(",")}}`):this.url.searchParams.append(e,`cd.${JSON.stringify(t)}`),this}rangeGt(e,t){return this.url.searchParams.append(e,`sr.${t}`),this}rangeGte(e,t){return this.url.searchParams.append(e,`nxl.${t}`),this}rangeLt(e,t){return this.url.searchParams.append(e,`sl.${t}`),this}rangeLte(e,t){return this.url.searchParams.append(e,`nxr.${t}`),this}rangeAdjacent(e,t){return this.url.searchParams.append(e,`adj.${t}`),this}overlaps(e,t){return typeof t=="string"?this.url.searchParams.append(e,`ov.${t}`):this.url.searchParams.append(e,`ov.{${t.join(",")}}`),this}textSearch(e,t,{config:s,type:n}={}){let i="";n==="plain"?i="pl":n==="phrase"?i="ph":n==="websearch"&&(i="w");let o=s===void 0?"":`(${s})`;return this.url.searchParams.append(e,`${i}fts${o}.${t}`),this}match(e){return Object.entries(e).filter(([t,s])=>s!==void 0).forEach(([t,s])=>{this.url.searchParams.append(t,`eq.${s}`)}),this}not(e,t,s){return this.url.searchParams.append(e,`not.${t}.${s}`),this}or(e,{foreignTable:t,referencedTable:s=t}={}){let n=s?`${s}.or`:"or";return this.url.searchParams.append(n,`(${e})`),this}filter(e,t,s){return this.url.searchParams.append(e,`${t}.${s}`),this}};var G=class{static{a(this,"PostgrestQueryBuilder")}url;headers;schema;signal;fetch;urlLengthLimit;retry;constructor(e,{headers:t={},schema:s,fetch:n,urlLengthLimit:i=8e3,retry:o}){this.url=e,this.headers=new Headers(t),this.schema=s,this.fetch=n,this.urlLengthLimit=i,this.retry=o}cloneRequestState(){return{url:new URL(this.url.toString()),headers:new Headers(this.headers)}}select(e,t){let{head:s=!1,count:n}=t??{},i=s?"HEAD":"GET",o=!1,c=(e??"*").split("").map(l=>/\s/.test(l)&&!o?"":(l==='"'&&(o=!o),l)).join(""),{url:u,headers:d}=this.cloneRequestState();return u.searchParams.set("select",c),n&&d.append("Prefer",`count=${n}`),new A({method:i,url:u,headers:d,schema:this.schema,fetch:this.fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}insert(e,{count:t,defaultToNull:s=!0}={}){let n="POST",{url:i,headers:o}=this.cloneRequestState();if(t&&o.append("Prefer",`count=${t}`),s||o.append("Prefer","missing=default"),Array.isArray(e)){let c=e.reduce((u,d)=>u.concat(Object.keys(d)),[]);if(c.length>0){let u=[...new Set(c)].map(d=>`"${d}"`);i.searchParams.set("columns",u.join(","))}}return new A({method:n,url:i,headers:o,schema:this.schema,body:e,fetch:this.fetch??fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}upsert(e,{onConflict:t,ignoreDuplicates:s=!1,count:n,defaultToNull:i=!0}={}){let o="POST",{url:c,headers:u}=this.cloneRequestState();if(u.append("Prefer",`resolution=${s?"ignore":"merge"}-duplicates`),t!==void 0&&c.searchParams.set("on_conflict",t),n&&u.append("Prefer",`count=${n}`),i||u.append("Prefer","missing=default"),Array.isArray(e)){let d=e.reduce((l,f)=>l.concat(Object.keys(f)),[]);if(d.length>0){let l=[...new Set(d)].map(f=>`"${f}"`);c.searchParams.set("columns",l.join(","))}}return new A({method:o,url:c,headers:u,schema:this.schema,body:e,fetch:this.fetch??fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}update(e,{count:t}={}){let s="PATCH",{url:n,headers:i}=this.cloneRequestState();return t&&i.append("Prefer",`count=${t}`),new A({method:s,url:n,headers:i,schema:this.schema,body:e,fetch:this.fetch??fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}delete({count:e}={}){let t="DELETE",{url:s,headers:n}=this.cloneRequestState();return e&&n.append("Prefer",`count=${e}`),new A({method:t,url:s,headers:n,schema:this.schema,fetch:this.fetch??fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}};var N=class r{static{a(this,"PostgrestClient")}url;headers;schemaName;fetch;urlLengthLimit;retry;constructor(e,{headers:t={},schema:s,fetch:n,timeout:i,urlLengthLimit:o=8e3,retry:c}={}){this.url=e,this.headers=new Headers(t),this.schemaName=s,this.urlLengthLimit=o;let u=n??globalThis.fetch;i!==void 0&&i>0?this.fetch=(d,l)=>{let f=new AbortController,g=setTimeout(()=>f.abort(),i),y=l?.signal;if(y){if(y.aborted)return clearTimeout(g),u(d,l);let ne=a(()=>{clearTimeout(g),f.abort()},"abortHandler");return y.addEventListener("abort",ne,{once:!0}),u(d,{...l,signal:f.signal}).finally(()=>{clearTimeout(g),y.removeEventListener("abort",ne)})}return u(d,{...l,signal:f.signal}).finally(()=>clearTimeout(g))}:this.fetch=u,this.retry=c}from(e){if(!e||typeof e!="string"||e.trim()==="")throw new Error("Invalid relation name: relation must be a non-empty string.");let t=new URL(`${this.url}/${e}`);return new G(t,{headers:new Headers(this.headers),schema:this.schemaName,fetch:this.fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}schema(e){return new r(this.url,{headers:this.headers,schema:e,fetch:this.fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}rpc(e,t={},{head:s=!1,get:n=!1,count:i}={}){let o,c=new URL(`${this.url}/rpc/${e}`),u,d=a(g=>g!==null&&typeof g=="object"&&(!Array.isArray(g)||g.some(d)),"_isObject"),l=s&&Object.values(t).some(d);l?(o="POST",u=t):s||n?(o=s?"HEAD":"GET",Object.entries(t).filter(([g,y])=>y!==void 0).map(([g,y])=>[g,Array.isArray(y)?`{${y.join(",")}}`:`${y}`]).forEach(([g,y])=>{c.searchParams.append(g,y)})):(o="POST",u=t);let f=new Headers(this.headers);return l?f.set("Prefer",i?`count=${i},return=minimal`:"return=minimal"):i&&f.set("Prefer",`count=${i}`),new A({method:o,url:c,headers:f,schema:this.schemaName,body:u,fetch:this.fetch??fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}};var J=class{static{a(this,"WorkBuddyDatabaseModule")}client;constructor(e,t){this.client=new N(`${e.endpoint}${R.database}`,{fetch:t}),this.from=this.client.from.bind(this.client),this.rpc=this.client.rpc.bind(this.client)}from;rpc;get url(){return this.client.url}};function et(r,e){return new J(r,e)}a(et,"createDatabaseModule");var x=class extends Error{static{a(this,"CloudOpenAIError")}error;status;requestId;retryAfterMs;constructor(e,t={}){let s=typeof e=="string"?{message:e,type:"server_error",param:null,code:null}:e;super(s.message),this.name="CloudOpenAIError",this.error=s,this.status=t.status,this.requestId=t.requestId,this.retryAfterMs=t.retryAfterMs,t.cause!==void 0&&("cause"in this||Object.defineProperty(this,"cause",{value:t.cause,writable:!1,enumerable:!1,configurable:!1}))}};function tt(r){if(!r)return;let e=r.trim(),t=Number(e);if(!isNaN(t)&&t>=0&&Number.isInteger(t))return t*1e3;let s=Date.parse(e);if(!isNaN(s)){let n=s-Date.now();return n>0?n:0}}a(tt,"parseRetryAfter");function m(...r){return r.find(e=>typeof e=="string"&&e.length>0)}a(m,"stringField");function k(...r){return r.find(e=>typeof e=="number"&&Number.isFinite(e))}a(k,"numberField");function E(...r){return r.find(e=>typeof e=="boolean")}a(E,"booleanField");function rt(...r){for(let e of r){if(typeof e=="number"&&Number.isFinite(e))return e;if(e!==null&&typeof e=="object"&&!Array.isArray(e))return Jt(e)}}a(rt,"contextWindowField");function Jt(r){let e={};for(let[t,s]of Object.entries(r)){if(t==="supportedLengths"){Array.isArray(s)&&(e.supportedLengths=s.filter(n=>typeof n=="number"&&Number.isFinite(n)));continue}if(t==="defaultLength"){typeof s=="number"&&Number.isFinite(s)&&(e.defaultLength=s);continue}Object.defineProperty(e,t,{value:s,writable:!0,enumerable:!0,configurable:!0})}return e}a(Jt,"normalizeContextWindowObject");function st(r){if(!r||typeof r!="object")return;let e=r,t=Array.isArray(e.input)?e.input.filter(n=>typeof n=="string"):void 0,s=Array.isArray(e.output)?e.output.filter(n=>typeof n=="string"):void 0;return t?.length||s?.length?{...t?.length?{input:t}:{},...s?.length?{output:s}:{}}:void 0}a(st,"modalitiesField");function nt(r){if(!r||typeof r!="object")return;let t=Object.entries(r).filter(([,s])=>typeof s=="boolean");return t.length?Object.fromEntries(t):void 0}a(nt,"capabilitiesField");function it(r){if(!r||typeof r!="object")return;let e=r,t={...m(e.currency)?{currency:e.currency}:{},...k(e.inputPerMillionTokens)!==void 0?{inputPerMillionTokens:e.inputPerMillionTokens}:{},...k(e.outputPerMillionTokens)!==void 0?{outputPerMillionTokens:e.outputPerMillionTokens}:{},...m(e.displayText)?{displayText:e.displayText}:{}};return Object.keys(t).length?t:void 0}a(it,"pricingField");function ot(r){if(!r||typeof r!="object")return;let e=r,t={},s=m(e.effort);s!==void 0&&(t.effort=s);let n=m(e.defaultEffort);n!==void 0&&(t.defaultEffort=n),Array.isArray(e.supportedEfforts)&&(t.supportedEfforts=e.supportedEfforts.filter(c=>typeof c=="string"));let i=m(e.summary);i!==void 0&&(i==="auto"||i==="concise"||i==="detailed")&&(t.summary=i);let o=E(e.canDisableThinking);return o!==void 0&&(t.canDisableThinking=o),Object.keys(t).length>0?t:void 0}a(ot,"reasoningField");function Yt(r){let e=m(r.id,r.ID);if(!e)return null;let t=E(r.enabled,r.Enabled),s=E(r.disabled,r.Disabled),n,i;return t!==void 0?(n=t,s!==void 0&&(i=s)):s!==void 0?(i=s,n=!s):n=!0,{id:e,name:m(r.name,r.Name)??e,...m(r.provider,r.Provider)?{provider:m(r.provider,r.Provider)}:{},...m(r.vendor,r.Vendor)?{vendor:m(r.vendor,r.Vendor)}:{},...m(r.family,r.Family)?{family:m(r.family,r.Family)}:{},...m(r.version,r.Version)?{version:m(r.version,r.Version)}:{},...m(r.description,r.Description)?{description:m(r.description,r.Description)}:{},...m(r.descriptionZh,r.DescriptionZh)?{descriptionZh:m(r.descriptionZh,r.DescriptionZh)}:{},...m(r.descriptionEn,r.DescriptionEn)?{descriptionEn:m(r.descriptionEn,r.DescriptionEn)}:{},...m(r.iconUrl,r.IconURL)?{iconUrl:m(r.iconUrl,r.IconURL)}:{},...rt(r.contextWindow,r.ContextWindow)!==void 0?{contextWindow:rt(r.contextWindow,r.ContextWindow)}:{},...k(r.maxInputTokens,r.MaxInputTokens)!==void 0?{maxInputTokens:k(r.maxInputTokens,r.MaxInputTokens)}:{},...k(r.maxOutputTokens,r.MaxOutputTokens)!==void 0?{maxOutputTokens:k(r.maxOutputTokens,r.MaxOutputTokens)}:{},...st(r.modalities??r.Modalities)?{modalities:st(r.modalities??r.Modalities)}:{},...nt(r.capabilities??r.Capabilities)?{capabilities:nt(r.capabilities??r.Capabilities)}:{},enabled:n,...i!==void 0?{disabled:i}:{},...E(r.isDefault,r.IsDefault)!==void 0?{isDefault:E(r.isDefault,r.IsDefault)}:{},...k(r.sortOrder,r.SortOrder)!==void 0?{sortOrder:k(r.sortOrder,r.SortOrder)}:{},...it(r.pricing??r.Pricing)?{pricing:it(r.pricing??r.Pricing)}:{},...m(r.credits,r.Credits)?{credits:m(r.credits,r.Credits)}:{},...k(r.maxAllowedSize,r.MaxAllowedSize)!==void 0?{maxAllowedSize:k(r.maxAllowedSize,r.MaxAllowedSize)}:{},...E(r.disabledMultimodal,r.DisabledMultimodal)!==void 0?{disabledMultimodal:E(r.disabledMultimodal,r.DisabledMultimodal)}:{},...E(r.supportsImages,r.SupportsImages)!==void 0?{supportsImages:E(r.supportsImages,r.SupportsImages)}:{},...E(r.supportsToolCall,r.SupportsToolCall)!==void 0?{supportsToolCall:E(r.supportsToolCall,r.SupportsToolCall)}:{},...E(r.supportsReasoning,r.SupportsReasoning)!==void 0?{supportsReasoning:E(r.supportsReasoning,r.SupportsReasoning)}:{},...E(r.onlyReasoning,r.OnlyReasoning)!==void 0?{onlyReasoning:E(r.onlyReasoning,r.OnlyReasoning)}:{},...ot(r.reasoning??r.Reasoning)?{reasoning:ot(r.reasoning??r.Reasoning)}:{},...k(r.temperature,r.Temperature)!==void 0?{temperature:k(r.temperature,r.Temperature)}:{},...k(r.top_k,r.Top_K)!==void 0?{top_k:k(r.top_k,r.Top_K)}:{},...k(r.top_p,r.Top_P)!==void 0?{top_p:k(r.top_p,r.Top_P)}:{},...k(r.repetition_penalty,r.Repetition_Penalty)!==void 0?{repetition_penalty:k(r.repetition_penalty,r.Repetition_Penalty)}:{}}}a(Yt,"normalizeModel");function Te(r){return r.name||r.id}a(Te,"getModelDisplayName");function Oe(r,e){return r.capabilities?.[e]}a(Oe,"getModelCapability");var he=class{static{a(this,"ModelsAPI")}baseUrl;fetch;constructor(e,t){this.baseUrl=e,this.fetch=t}async list(e){let t;try{t=await this.fetch(`${this.baseUrl}/models`,{method:"GET",headers:{Accept:"application/json"},signal:e})}catch(c){throw c instanceof Error&&c.name==="AbortError"?c:new x({message:`Network error: ${c?.message??"unknown"}`,type:"server_error",param:null,code:"gateway_network_error"},{cause:c})}if(!t.ok)throw await Ae(t);let s=await t.text(),n;try{n=JSON.parse(s)}catch{throw new x({message:"Failed to parse models response: invalid JSON",type:"server_error",param:null,code:"gateway_invalid_response"})}let i=Array.isArray(n)?n:Array.isArray(n?.data)?n.data:[],o=[];for(let c of i){let u=Yt(c);u&&o.push(u)}return o}};async function Ae(r){let e=await r.text().catch(()=>""),t;try{let i=JSON.parse(e);if(i&&typeof i=="object"&&i.error){let o=i.error;t={message:typeof o.message=="string"?o.message:`HTTP ${r.status}`,type:typeof o.type=="string"?o.type:"server_error",param:o.param===void 0?null:o.param,code:o.code===void 0?null:o.code}}else t={message:typeof i=="string"?i:`HTTP ${r.status}`,type:"server_error",param:null,code:null}}catch{t={message:e||`HTTP ${r.status}`,type:"server_error",param:null,code:null}}let s=r.headers.get("x-request-id")??void 0,n=tt(r.headers.get("retry-after"));return new x(t,{status:r.status,requestId:s,retryAfterMs:n})}a(Ae,"httpError");var fe=class{static{a(this,"Utf8Decoder")}codePoint=0;bytesNeeded=0;bytesSeen=0;lowerBoundary=128;upperBoundary=191;bomSeen=!1;streaming=!1;resetSequence(){this.codePoint=0,this.bytesNeeded=0,this.bytesSeen=0,this.lowerBoundary=128,this.upperBoundary=191}decode(e=new Uint8Array,t={}){this.streaming||(this.resetSequence(),this.bomSeen=!1),this.streaming=t.stream===!0;let s="",n=a(i=>{!this.bomSeen&&(this.bomSeen=!0,i===65279)||(s+=String.fromCodePoint(i))},"emit");for(let i=0;i<e.length;i++){let o=e[i];if(this.bytesNeeded===0){o<=127?n(o):o>=194&&o<=223?(this.bytesNeeded=1,this.codePoint=o&31):o>=224&&o<=239?(this.bytesNeeded=2,this.codePoint=o&15,o===224&&(this.lowerBoundary=160),o===237&&(this.upperBoundary=159)):o>=240&&o<=244?(this.bytesNeeded=3,this.codePoint=o&7,o===240&&(this.lowerBoundary=144),o===244&&(this.upperBoundary=143)):n(65533);continue}if(o<this.lowerBoundary||o>this.upperBoundary){this.resetSequence(),n(65533),i--;continue}this.lowerBoundary=128,this.upperBoundary=191,this.codePoint=this.codePoint<<6|o&63,this.bytesSeen++,this.bytesSeen===this.bytesNeeded&&(n(this.codePoint),this.resetSequence())}return!this.streaming&&this.bytesNeeded>0&&(n(65533),this.resetSequence()),s}};var Xt=class{static{a(this,"SSEDecoder")}event=null;dataParts=[];decode(e){let t=e;if(t.endsWith("\r")&&(t=t.slice(0,-1)),t===""){if(this.event===null&&this.dataParts.length===0)return null;let o={event:this.event,data:this.dataParts.join(`
+`)};return this.event=null,this.dataParts=[],o}if(t.startsWith(":"))return null;let s=t.indexOf(":"),n,i;if(s===-1)n=t,i="";else{n=t.slice(0,s);let o=t.slice(s+1);o.startsWith(" ")&&(o=o.slice(1)),i=o}return n==="event"?this.event=i:n==="data"&&this.dataParts.push(i),null}flush(){if(this.event===null&&this.dataParts.length===0)return null;let e={event:this.event,data:this.dataParts.join(`
+`)};return this.event=null,this.dataParts=[],e}},Qt=class{static{a(this,"LineDecoder")}buffer=new Uint8Array;decoder;constructor(){this.decoder=typeof TextDecoder>"u"?new fe:new TextDecoder("utf-8")}decode(e){let t=new Uint8Array(this.buffer.length+e.length);t.set(this.buffer),t.set(e,this.buffer.length),this.buffer=t;let s=[],n=0;for(let i=0;i<this.buffer.length;i++)if(this.buffer[i]===10||this.buffer[i]===13){let o=this.buffer.subarray(n,i),c=this.decoder.decode(o,{stream:!0});s.push(c),this.buffer[i]===13&&i+1<this.buffer.length&&this.buffer[i+1]===10&&i++,n=i+1}return n>0&&(this.buffer=this.buffer.slice(n)),s}flush(){if(this.buffer.length===0){let t=this.decoder.decode();return t?[t]:[]}let e=this.decoder.decode(this.buffer,{stream:!1});return this.buffer=new Uint8Array,e?[e]:[]}},at="[DONE]";async function*ct(r,e){let t=new Xt,s=new Qt,n=r.getReader(),i=!1,o=a(()=>{i=!0,n.cancel().catch(()=>{})},"onAbort");if(e){if(e.aborted)return;e.addEventListener("abort",o,{once:!0})}try{for(;;){if(i)return;let u;try{u=await n.read()}catch(f){if(i||f instanceof Error&&f.name==="AbortError")return;throw f}let{done:d,value:l}=u;if(d)break;for(let f of s.decode(l)){let g=t.decode(f);g&&(yield g)}}for(let u of s.flush()){let d=t.decode(u);d&&(yield d)}let c=t.flush();c&&(yield c)}finally{e&&e.removeEventListener("abort",o);try{n.releaseLock()}catch{}}}a(ct,"iterSSEEvents");function Zt(r,e){let t=e?{requestId:e}:{};try{let s=JSON.parse(r);if(s&&typeof s=="object"){let n=s.error??s;if(n&&typeof n=="object")return new x({message:typeof n.message=="string"?n.message:"Stream error",type:typeof n.type=="string"?n.type:"server_error",param:n.param===void 0?null:n.param,code:n.code===void 0?null:n.code},t)}}catch{}return new x({message:r||"Stream error",type:"server_error",param:null,code:null},t)}a(Zt,"extractSSEError");var pe=class{static{a(this,"ChatCompletionsAPI")}baseUrl;fetch;constructor(e,t){this.baseUrl=e,this.fetch=t}create(e){if(e.stream!==!0)throw new x({message:"stream must be true; non-streaming chat completions are not supported",type:"invalid_request_error",param:"stream",code:"request_stream_required"});return this.createStreaming(e)}async*createStreaming(e){let{signal:t,conversationId:s,...n}=e;n.stream=!0;let i;try{i=await this.fetch(`${this.baseUrl}/chat/completions`,{method:"POST",headers:{Accept:"text/event-stream","Content-Type":"application/json",...s!==void 0?{"X-Conversation-ID":s}:{}},body:JSON.stringify(n),signal:t})}catch(d){if(d instanceof Error&&d.name==="AbortError")return;throw new x({message:`Network error: ${d?.message??"unknown"}`,type:"server_error",param:null,code:"gateway_network_error"},{cause:d})}if(!i.ok)throw await Ae(i);if(!i.body)throw new x({message:"Response body is empty \u2014 streaming not supported",type:"server_error",param:null,code:"gateway_invalid_response"},{requestId:i.headers.get("x-request-id")??void 0});let o=i.headers.get("x-request-id")??void 0,c=!1,u=!1;try{for await(let d of ct(i.body,t)){if(d.event==="error")throw u=!0,Zt(d.data,o);if(d.event===null||d.event===""){if(d.data===at){c=!0;return}if(!d.data)continue;let l;try{l=JSON.parse(d.data)}catch{throw u=!0,new x({message:`Failed to parse SSE data: ${d.data}`,type:"server_error",param:null,code:"gateway_invalid_response"},{requestId:o})}if(l&&typeof l=="object"&&"error"in l){u=!0;let f=l.error;throw new x({message:typeof f?.message=="string"?f.message:"Stream error",type:typeof f?.type=="string"?f.type:"server_error",param:f?.param===void 0?null:f.param,code:f?.code===void 0?null:f.code},{requestId:o})}yield l}}}catch(d){if(d instanceof Error&&d.name==="AbortError")return;throw u=!0,d}if(!c&&!u&&!t?.aborted)throw new x({message:"\u6D41\u5F0F\u54CD\u5E94\u4E2D\u65AD\u3002",type:"server_error",param:null,code:"gateway_stream_interrupted"},{requestId:o})}};var M=class{static{a(this,"LlmModule")}fetch;baseUrl;models;chat;constructor(e,t){this.fetch=t,this.baseUrl=`${e.endpoint}${R.llm}`,this.models=new he(this.baseUrl,this.fetch),this.chat={completions:new pe(this.baseUrl,this.fetch)}}};var F=class extends Error{static{a(this,"StorageError")}__isStorageError=!0;namespace;status;statusCode;constructor(e,t="storage",s,n){super(e),this.namespace=t,this.name=t==="vectors"?"StorageVectorsError":"StorageError",this.status=s,this.statusCode=n}toJSON(){return{name:this.name,message:this.message,status:this.status,statusCode:this.statusCode}}};function U(r){return typeof r=="object"&&r!==null&&"__isStorageError"in r}a(U,"isStorageError");var C=class extends F{static{a(this,"StorageApiError")}status;statusCode;code;constructor(e,t,s,n="storage",i){super(e,n,t,s),this.name=n==="vectors"?"StorageVectorsApiError":"StorageApiError",this.status=t,this.statusCode=s,this.code=i}toJSON(){return{...super.toJSON(),code:this.code}}},q=class extends F{static{a(this,"StorageUnknownError")}originalError;constructor(e,t,s="storage"){super(e,s),this.name=s==="vectors"?"StorageVectorsUnknownError":"StorageUnknownError",this.originalError=t}};function L(r,e,t){let s={...r},n=e.toLowerCase();for(let i of Object.keys(s))i.toLowerCase()===n&&delete s[i];return s[n]=t,s}a(L,"setHeader");function ut(r){let e={};for(let[t,s]of Object.entries(r))e[t.toLowerCase()]=s;return e}a(ut,"normalizeHeaders");var dt=a(r=>r?(...e)=>r(...e):(...e)=>fetch(...e),"resolveFetch");var lt=a(r=>{if(typeof r!="object"||r===null)return!1;let e=Object.getPrototypeOf(r);return(e===null||e===Object.prototype||Object.getPrototypeOf(e)===null)&&!(Symbol.toStringTag in r)&&!(Symbol.iterator in r)},"isPlainObject"),me=a(r=>{if(Array.isArray(r))return r.map(t=>me(t));if(typeof r=="function"||r!==Object(r))return r;let e={};return Object.entries(r).forEach(([t,s])=>{let n=t.replace(/([-_][a-z])/gi,i=>i.toUpperCase().replace(/[-_]/g,""));e[n]=me(s)}),e},"recursiveToCamel");var ht=a(r=>r.split("/").map(encodeURIComponent).join("/"),"encodeStoragePath");var ft=a(r=>{if(typeof r=="object"&&r!==null){let e=r;if(typeof e.msg=="string")return e.msg;if(typeof e.message=="string")return e.message;if(typeof e.error_description=="string")return e.error_description;if(typeof e.error=="string")return e.error;if(typeof e.error=="object"&&e.error!==null){let t=e.error;if(typeof t.message=="string")return t.message}}return JSON.stringify(r)},"_getErrorMessage"),er=a(async(r,e,t,s)=>{if(r!==null&&typeof r=="object"&&"json"in r&&typeof r.json=="function"){let i=r,o=parseInt(String(i.status),10);Number.isFinite(o)||(o=500),i.json().then(c=>{let u=c?.statusCode||c?.code||o+"";e(new C(ft(c),o,u,s,c?.code))}).catch(()=>{let c=o+"",u=i.statusText||`HTTP ${o} error`;e(new C(u,o,c,s))})}else e(new q(ft(r),r,s))},"handleError"),tr=a((r,e,t,s)=>{let n={method:r,headers:e?.headers||{}};if(r==="GET"||r==="HEAD"||!s)return{...n,...t};if(lt(s)){let i=e?.headers||{},o;for(let[c,u]of Object.entries(i))c.toLowerCase()==="content-type"&&(o=u);n.headers=L(i,"Content-Type",o??"application/json"),n.body=JSON.stringify(s)}else n.body=s;return e?.duplex&&(n.duplex=e.duplex),{...n,...t}},"_getRequestParams");async function Y(r,e,t,s,n,i,o){return new Promise((c,u)=>{r(t,tr(e,s,n,i)).then(d=>{if(!d.ok)throw d;if(s?.noResolveJson)return d;if(o==="vectors"){let l=d.headers.get("content-type");if(d.headers.get("content-length")==="0"||d.status===204)return{};if(!l||!l.includes("application/json"))return{}}return d.json()}).then(d=>c(d)).catch(d=>er(d,u,s,o))})}a(Y,"_handleRequest");function pt(r="storage"){return{get:a(async(e,t,s,n)=>Y(e,"GET",t,s,n,void 0,r),"get"),post:a(async(e,t,s,n,i)=>Y(e,"POST",t,n,i,s,r),"post"),put:a(async(e,t,s,n,i)=>Y(e,"PUT",t,n,i,s,r),"put"),head:a(async(e,t,s,n)=>Y(e,"HEAD",t,{...s,noResolveJson:!0},n,void 0,r),"head"),remove:a(async(e,t,s,n,i)=>Y(e,"DELETE",t,n,i,s,r),"remove")}}a(pt,"createFetchApi");var rr=pt("storage"),{get:Re,post:$,put:$e,head:mt,remove:Ue}=rr,Ms=pt("vectors");var X=class{static{a(this,"BaseApiClient")}url;headers;fetch;shouldThrowOnError=!1;namespace;constructor(e,t={},s,n="storage"){this.url=e,this.headers=ut(t),this.fetch=dt(s),this.namespace=n}throwOnError(){return this.shouldThrowOnError=!0,this}setHeader(e,t){return this.headers=L(this.headers,e,t),this}async handleOperation(e){try{return{data:await e(),error:null}}catch(t){if(this.shouldThrowOnError)throw t;if(U(t))return{data:null,error:t};throw t}}};var Q=class{static{a(this,"StreamDownloadBuilder")}downloadFn;shouldThrowOnError;[Symbol.toStringTag]="StreamDownloadBuilder";promise=null;constructor(e,t){this.downloadFn=e,this.shouldThrowOnError=t}then(e,t){return this.getPromise().then(e,t)}catch(e){return this.getPromise().catch(e)}finally(e){return this.getPromise().finally(e)}getPromise(){return this.promise||(this.promise=this.execute()),this.promise}async execute(){try{return{data:(await this.downloadFn()).body,error:null}}catch(e){if(this.shouldThrowOnError)throw e;if(U(e))return{data:null,error:e};throw e}}};var Z=class{static{a(this,"BlobDownloadBuilder")}downloadFn;shouldThrowOnError;[Symbol.toStringTag]="BlobDownloadBuilder";promise=null;constructor(e,t){this.downloadFn=e,this.shouldThrowOnError=t}asStream(){return new Q(this.downloadFn,this.shouldThrowOnError)}then(e,t){return this.getPromise().then(e,t)}catch(e){return this.getPromise().catch(e)}finally(e){return this.getPromise().finally(e)}getPromise(){return this.promise||(this.promise=this.execute()),this.promise}async execute(){try{return{data:await(await this.downloadFn()).blob(),error:null}}catch(e){if(this.shouldThrowOnError)throw e;if(U(e))return{data:null,error:e};throw e}}};var Ie={limit:100,offset:0,sortBy:{column:"name",order:"asc"}},gt={cacheControl:"3600",contentType:"text/plain;charset=UTF-8",upsert:!1},ee=class extends X{static{a(this,"StorageFileApi")}bucketId;constructor(e,t={},s,n){super(e,t,n,"storage"),this.bucketId=s}async uploadOrUpdate(e,t,s,n){return this.handleOperation(async()=>{let i,o={...gt,...n},c={...this.headers,...e==="POST"&&{"x-upsert":String(o.upsert)}},u=o.metadata;if(typeof Blob<"u"&&s instanceof Blob?(i=new FormData,i.append("cacheControl",o.cacheControl),u&&i.append("metadata",this.encodeMetadata(u)),i.append("",s)):typeof FormData<"u"&&s instanceof FormData?(i=s,i.has("cacheControl")||i.append("cacheControl",o.cacheControl),u&&!i.has("metadata")&&i.append("metadata",this.encodeMetadata(u))):(i=s,c["cache-control"]=`max-age=${o.cacheControl}`,c["content-type"]=o.contentType,u&&(c["x-metadata"]=this.toBase64(this.encodeMetadata(u))),(typeof ReadableStream<"u"&&i instanceof ReadableStream||i&&typeof i=="object"&&"pipe"in i&&typeof i.pipe=="function")&&!o.duplex&&(o.duplex="half")),n?.headers)for(let[g,y]of Object.entries(n.headers))c=L(c,g,y);let d=this._removeEmptyFolders(t),l=this._getFinalPath(d),f=await(e=="PUT"?$e:$)(this.fetch,`${this.url}/object/${l}`,i,{headers:c,...o?.duplex?{duplex:o.duplex}:{}});return{path:d,id:f.Id,fullPath:f.Key}})}async upload(e,t,s){return this.uploadOrUpdate("POST",e,t,s)}async uploadToSignedUrl(e,t,s,n){let i=this._removeEmptyFolders(e),o=this._getFinalPath(i),c=new URL(this.url+`/object/upload/sign/${o}`);return c.searchParams.set("token",t),this.handleOperation(async()=>{let u,d={...gt,...n},l={...this.headers,"x-upsert":String(d.upsert)},f=d.metadata;if(typeof Blob<"u"&&s instanceof Blob?(u=new FormData,u.append("cacheControl",d.cacheControl),f&&u.append("metadata",this.encodeMetadata(f)),u.append("",s)):typeof FormData<"u"&&s instanceof FormData?(u=s,u.has("cacheControl")||u.append("cacheControl",d.cacheControl),f&&!u.has("metadata")&&u.append("metadata",this.encodeMetadata(f))):(u=s,l["cache-control"]=`max-age=${d.cacheControl}`,l["content-type"]=d.contentType,f&&(l["x-metadata"]=this.toBase64(this.encodeMetadata(f))),(typeof ReadableStream<"u"&&u instanceof ReadableStream||u&&typeof u=="object"&&"pipe"in u&&typeof u.pipe=="function")&&!d.duplex&&(d.duplex="half")),n?.headers)for(let[y,ne]of Object.entries(n.headers))l=L(l,y,ne);let g=await $e(this.fetch,c.toString(),u,{headers:l,...d?.duplex?{duplex:d.duplex}:{}});return{path:i,fullPath:g.Key}})}async createSignedUploadUrl(e,t){return this.handleOperation(async()=>{let s=this._getFinalPath(e),n={...this.headers};t?.upsert&&(n["x-upsert"]="true");let i=await $(this.fetch,`${this.url}/object/upload/sign/${s}`,{},{headers:n}),o=new URL(this.url+i.url),c=o.searchParams.get("token");if(!c)throw new F("No token returned by API");return{signedUrl:o.toString(),path:e,token:c}})}async update(e,t,s){return this.uploadOrUpdate("PUT",e,t,s)}async move(e,t,s){return this.handleOperation(async()=>await $(this.fetch,`${this.url}/object/move`,{bucketId:this.bucketId,sourceKey:e,destinationKey:t,destinationBucket:s?.destinationBucket},{headers:this.headers}))}async copy(e,t,s){return this.handleOperation(async()=>({path:(await $(this.fetch,`${this.url}/object/copy`,{bucketId:this.bucketId,sourceKey:e,destinationKey:t,destinationBucket:s?.destinationBucket},{headers:this.headers})).Key}))}async createSignedUrl(e,t,s){return this.handleOperation(async()=>{let n=this._getFinalPath(e),i=typeof s?.transform=="object"&&s.transform!==null&&Object.keys(s.transform).length>0,o=await $(this.fetch,`${this.url}/object/sign/${n}`,{expiresIn:t,...i?{transform:s.transform}:{}},{headers:this.headers}),c=new URLSearchParams;s?.download&&c.set("download",s.download===!0?"":s.download),s?.cacheNonce!=null&&c.set("cacheNonce",String(s.cacheNonce));let u=c.toString();return{signedUrl:encodeURI(`${this.url}${o.signedURL}${u?`&${u}`:""}`)}})}async createSignedUrls(e,t,s){return this.handleOperation(async()=>{let n=await $(this.fetch,`${this.url}/object/sign/${this.bucketId}`,{expiresIn:t,paths:e},{headers:this.headers}),i=new URLSearchParams;s?.download&&i.set("download",s.download===!0?"":s.download),s?.cacheNonce!=null&&i.set("cacheNonce",String(s.cacheNonce));let o=i.toString();return n.map(c=>({...c,signedUrl:c.signedURL?encodeURI(`${this.url}${c.signedURL}${o?`&${o}`:""}`):null}))})}download(e,t,s){let i=typeof t?.transform=="object"&&t.transform!==null&&Object.keys(t.transform).length>0?"render/image/authenticated":"object",o=new URLSearchParams;t?.transform&&this.applyTransformOptsToQuery(o,t.transform),t?.cacheNonce!=null&&o.set("cacheNonce",String(t.cacheNonce));let c=o.toString(),u=this._getFinalPath(e),d=a(()=>Re(this.fetch,`${this.url}/${i}/${u}${c?`?${c}`:""}`,{headers:this.headers,noResolveJson:!0},s),"downloadFn");return new Z(d,this.shouldThrowOnError)}async info(e){let t=this._getFinalPath(e);return this.handleOperation(async()=>{let s=await Re(this.fetch,`${this.url}/object/info/${t}`,{headers:this.headers});return me(s)})}async exists(e){let t=this._getFinalPath(e);try{return await mt(this.fetch,`${this.url}/object/${t}`,{headers:this.headers}),{data:!0,error:null}}catch(s){if(this.shouldThrowOnError)throw s;if(U(s)){let n=s instanceof C?s.status:s instanceof q?s.originalError?.status:void 0;if(n!==void 0&&[400,404].includes(n))return{data:!1,error:s}}throw s}}getPublicUrl(e,t){let s=this._getFinalPath(e),n=new URLSearchParams;t?.download&&n.set("download",t.download===!0?"":t.download),t?.transform&&this.applyTransformOptsToQuery(n,t.transform),t?.cacheNonce!=null&&n.set("cacheNonce",String(t.cacheNonce));let i=n.toString(),c=typeof t?.transform=="object"&&t.transform!==null&&Object.keys(t.transform).length>0?"render/image":"object";return{data:{publicUrl:encodeURI(`${this.url}/${c}/public/${s}`)+(i?`?${i}`:"")}}}async remove(e){return this.handleOperation(async()=>await Ue(this.fetch,`${this.url}/object/${this.bucketId}`,{prefixes:e},{headers:this.headers}))}async purgeCache(e,t,s){return this.handleOperation(async()=>{let n=ht(this._getFinalPath(e)),i=new URLSearchParams;t?.transformations&&i.set("transformations","true");let o=i.toString();return await Ue(this.fetch,`${this.url}/cdn/${n}${o?`?${o}`:""}`,{},{headers:this.headers},s)})}async list(e,t,s){return this.handleOperation(async()=>{let n=t?.sortBy?{...Ie.sortBy,...t.sortBy}:Ie.sortBy,i={...Ie,...t,sortBy:n,prefix:e||""};return await $(this.fetch,`${this.url}/object/list/${this.bucketId}`,i,{headers:this.headers},s)})}async listV2(e,t){return this.handleOperation(async()=>{let s={...e};return await $(this.fetch,`${this.url}/object/list-v2/${this.bucketId}`,s,{headers:this.headers},t)})}encodeMetadata(e){return JSON.stringify(e)}toBase64(e){return typeof Buffer<"u"?Buffer.from(e).toString("base64"):btoa(e)}_getFinalPath(e){return`${this.bucketId}/${e.replace(/^\/+/,"")}`}_removeEmptyFolders(e){return e.replace(/^\/|\/$/g,"").replace(/\/+/g,"/")}applyTransformOptsToQuery(e,t){return t.width&&e.set("width",t.width.toString()),t.height&&e.set("height",t.height.toString()),t.resize&&e.set("resize",t.resize),t.format&&e.set("format",t.format),t.quality&&e.set("quality",t.quality.toString()),e}};var yt="2.112.3";var bt={"X-Client-Info":`storage-js/${yt}`};var W="runtime",ge=600,ye=3600,w=class extends Error{static{a(this,"CloudStoragePathError")}constructor(e){super(e),this.name="CloudStoragePathError"}},te=class{static{a(this,"WorkBuddyStorageDownload")}blob;stream;[Symbol.toStringTag]="WorkBuddyStorageDownload";constructor(e,t){this.blob=e,this.stream=t}asStream(){return this.stream()}then(e,t){return this.blob().then(e,t)}catch(e){return this.blob().catch(e)}finally(e){return this.blob().finally(e)}},H=class{static{a(this,"WorkBuddyStorageBucket")}fileApi;constructor(e){this.fileApi=e}upload(e,t,s){return _(this.fileApi.upload(v(e),t,s))}update(e,t,s){return _(this.fileApi.update(v(e),t,s))}list(e="",t){return _(this.fileApi.list(St(e),t))}listPage(e){return _(this.fileApi.listV2({...e,prefix:St(e?.prefix??"")}))}info(e){return _(this.fileApi.info(v(e)))}async exists(e){let t=await this.fileApi.exists(v(e));return t.error?{data:null,error:Et(t.error)}:{data:t.data,error:null}}download(e){let t=this.fileApi.download(v(e));return new te(()=>_(t),()=>_(t.asStream()))}remove(e){if(e.length===0)throw new w("remove requires at least one object path.");return _(this.fileApi.remove(e.map(v)))}copy(e,t){return _(this.fileApi.copy(v(e),v(t)))}move(e,t){return _(this.fileApi.move(v(e),v(t)))}createSignedUrl(e,t=ge){return _(this.fileApi.createSignedUrl(v(e),kt(t)))}createSignedUrls(e,t=ge){if(e.length===0)throw new w("createSignedUrls requires at least one object path.");return _(this.fileApi.createSignedUrls(e.map(v),kt(t)))}createSignedUploadUrl(e,t){return _(this.fileApi.createSignedUploadUrl(v(e),{upsert:t?.upsert??!1}))}uploadToSignedUrl(e,t,s,n){if(!t)throw new w("signed upload token is required.");return _(this.fileApi.uploadToSignedUrl(v(e),t,s,n))}},re=class extends H{static{a(this,"WorkBuddyStorageModule")}runtime;constructor(e){let s=e.from(W);super(s),this.runtime=new H(s)}from(e=W){if(e!==W)throw new w(`Only the "${W}" storage bucket is available.`);return this.runtime}userPath(e,t){return wt("users",e,t)}sharedPath(e,t){return wt("shared",e,t)}};function xt(r,e){let t={from:a(s=>new ee(`${r.endpoint}${R.storage}`,bt,s,e),"from")};return new re(t)}a(xt,"createStorageModule");function wt(r,e,t){let s=sr(e,"owner/user id"),n=Ce(t,!1);return v(`${r}/${s}/${n}`)}a(wt,"scopedPath");function v(r){let e=Ce(r,!1);if(!e.includes("/"))throw new w("Object paths must use users/<uid>/... or shared/<ownerUid>/....");let[t,s,...n]=e.split("/");if(t!=="users"&&t!=="shared"||!s||n.length===0)throw new w("Object paths must use users/<uid>/... or shared/<ownerUid>/....");return e}a(v,"validateObjectPath");function St(r){if(r==="")return"";let e=Ce(r,!0),[t,s]=e.split("/");if(t==="shared"&&!s)return"shared";if(t!=="users"&&t!=="shared"||!s)throw new w("List prefixes must start with users/<uid> or shared/<ownerUid>.");return e}a(St,"validateObjectPrefix");function Ce(r,e){if(typeof r!="string"||r.trim()==="")throw new w("Storage path must be a non-empty relative path.");let t=r.trim();for(let i=0;i<3;i+=1)try{let o=decodeURIComponent(t);if(o===t)break;t=o}catch{throw new w("Storage path contains invalid URL encoding.")}if(t.startsWith("/")||t.includes("\\")||t.includes("\0")||t.includes("//")||!e&&t.endsWith("/"))throw new w("Storage path is not a safe relative object path.");let s=e?t.replace(/\/+$/,""):t;if(s.split("/").some(i=>i===""||i==="."||i===".."))throw new w("Storage path traversal is not allowed.");return s}a(Ce,"validatePath");function sr(r,e){if(!r)throw new w(`${e} is not a valid storage path segment.`);let t=r;for(let s=0;s<3;s+=1)try{let n=decodeURIComponent(t);if(n===t)break;t=n}catch{throw new w(`${e} contains invalid URL encoding.`)}if(t.includes("/")||t.includes("\\")||t.includes("\0")||t==="."||t==="..")throw new w(`${e} is not a valid storage path segment.`);return t}a(sr,"validatePathSegment");function kt(r){if(!Number.isInteger(r)||r<=0||r>ye)throw new w(`Signed URL expiry must be an integer between 1 and ${ye} seconds.`);return r}a(kt,"validateSignedURLTTL");async function _(r){let e=await r;return e.error?{data:null,error:Et(e.error)}:e.data===null?{data:null,error:{name:"CloudStorageResponseError",message:"Storage API returned neither data nor an error."}}:{data:e.data,error:null}}a(_,"mapStorageResult");function Et(r){if(r instanceof Error){let e=r;return{name:e.name,message:e.message,status:e.status,statusCode:e.statusCode,code:e.code,cause:r}}return{name:"CloudStorageError",message:String(r),cause:r}}a(Et,"normalizeStorageError");var se=class{static{a(this,"WorkBuddyCloudClient")}config;database;auth;storage;llm;constructor(e,t={}){this.config=e,this.auth=new D(e,we(e,oe),{storage:t.storage,workBuddyMiniProgram:t.workBuddyMiniProgram});let s=we(e,()=>this.auth.getAccessToken());this.database=et(e,s),this.storage=xt(e,s),this.llm=new M(e,s)}get endpoint(){return this.config.endpoint}get oauthRelayBaseUrl(){return this.config.oauthRelayBaseUrl}};function vt(r){return new se(je(r),{storage:r.storage})}a(vt,"createWorkBuddyCloud");function Pt(r){return r.kind==="unauthenticated"||r.code==="invalid_grant"}a(Pt,"shouldClearCredentials");return $t(nr);})();
+
+</script>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= 政策常量 =================
+   可追溯部分：沿用上一年度（第10章全面预算）原数——销量 10 万件、售价 20 元/件、
+   鲜穗 5 千克/件 × 0.60 元/千克、单位人工 6.00 元、变动制费 1.60 元/件、
+   固定制费 242,400 元/年（含折旧 60,000 元，即季度 60,600 含折旧 15,000）。
+   本关设定值（教学设定，可在参数面板调整）：大田组标准变动 0.42 元/千克、
+   大田组可控固定预算 90,000 元、不可控 180,000 元（折旧 140,000＋分摊管理费 40,000）、
+   加工车间可控固定 182,400 元、分摊共同固定 120,000 元、鲜穗产能 600,000 千克、
+   全社经营资产 2,000,000 元、最低报酬率 10%。 */
+var POL={
+  matQ:5, matP:0.60, labU:6.00, vohU:1.60,
+  fohCTL:182400, fohAll:242400, depY:60000,
+  vc1std:0.42, f1bud:90000, f1unc:180000,
+  common:120000, cap:600000, ta0:2000000, r0:10
+};
+var DEF={ qty:100000, price:20, pt:0.60, aq:5.2, vc1:0.46, f1:96000, ta:2000000, r:10 };
+var P={ qty:DEF.qty, price:DEF.price, pt:DEF.pt, aq:DEF.aq, vc1:DEF.vc1,
+        f1:DEF.f1, ta:DEF.ta, r:DEF.r };
+var BEST_KEY='jx_resp_sim_v1_best';
+var ITEM_PTS={ diff:14, split:14, cm:15, op:15, roi:12, ri:12, bonus:8 };
+var ITEM_KEYS=['diff','split','cm','op','roi','ri','bonus'];
+var st={ submitted:false, resolved:false,
+  t:{diff:0,split:0,cm:0,op:0,roi:0,ri:0,bonus:0},
+  ok:{diff:false,split:false,cm:false,op:false,roi:false,ri:false,bonus:false},
+  score:0, best:loadBest() };
+
+function loadBest(){ try{ var v=parseInt(localStorage.getItem(BEST_KEY)||'0',10); return isFinite(v)?v:0; }catch(e){ return 0; } }
+function saveBest(v){ try{ localStorage.setItem(BEST_KEY,String(v)); }catch(e){} }
+
+function $(id){ return document.getElementById(id); }
+function fmt(n,d){ d=(d===undefined)?0:d; n=Math.round(n*Math.pow(10,d))/Math.pow(10,d);
+  var s=String(Math.abs(n).toFixed(d)).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  return (n<0?'-':'')+s; }
+function fmt2(n){ return fmt(n,2); }
+var toastTimer=0;
+function toast(msg){
+  var t=$('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove('show'); },2400);
+}
+
+/* ================= 核心计算（全部实时，无写死结果常量） ================= */
+function calc(p){
+  var Q=p.qty, price=p.price, pt=p.pt, aq=p.aq, vc1=p.vc1, f1=p.f1, ta=p.ta, r=p.r/100;
+  var use=Q*aq;                        /* 鲜穗交付量／耗用量，千克 */
+  var rev=Q*price;                     /* 对外销售收入 */
+  /* —— 成本中心：大田组 —— */
+  var budVar=use*POL.vc1std;           /* 弹性预算变动责任成本 */
+  var budTot=budVar+POL.f1bud;
+  var actVar=use*vc1;
+  var actTot=actVar+f1;
+  var diff=actTot-budTot;              /* 正＝不利 */
+  var pv=(vc1-POL.vc1std)*use;         /* 价格差异 */
+  var fv=f1-POL.f1bud;                 /* 固定成本差异 */
+  var qv=(aq-POL.matQ)*Q*POL.vc1std;   /* 用量差异，归加工车间 */
+  /* —— 利润中心：加工车间 —— */
+  var seedCost=use*pt;
+  var procVar=Q*(POL.labU+POL.vohU);
+  var cm=rev-seedCost-procVar;
+  var ctlCm=cm-POL.fohCTL;
+  var opShop=ctlCm-POL.common;
+  var grossProfit=rev-(seedCost+procVar+POL.fohCTL);
+  /* —— 投资中心：全社 —— */
+  var opAll=rev-actTot-procVar-POL.fohCTL-(POL.f1unc+POL.common);
+  var roi=ta>0?opAll/ta:0;
+  var minReq=ta*r;
+  var ri=opAll-minReq;
+  var bridge=opShop+(seedCost-actTot)-POL.f1unc;
+  /* —— 转移价区间 —— */
+  var idle=POL.cap-use;
+  var lower=(idle>=0)?POL.vc1std:POL.matP;
+  var upper=POL.matP;
+  return { use:use, rev:rev, budVar:budVar, budTot:budTot, actVar:actVar, actTot:actTot,
+    diff:diff, pv:pv, fv:fv, qv:qv, seedCost:seedCost, procVar:procVar, cm:cm, ctlCm:ctlCm,
+    opShop:opShop, grossProfit:grossProfit, opAll:opAll, roi:roi, minReq:minReq, ri:ri,
+    bridge:bridge, idle:idle, lower:lower, upper:upper,
+    procUnit:POL.labU+POL.vohU, uc1:POL.vc1std };
+}
+function shopAt(pt,p){
+  var Q=p.qty;
+  return Q*p.price-Q*p.aq*pt-Q*(POL.labU+POL.vohU)-POL.fohCTL-POL.common;
+}
+
+/* ================= 三张责任报告（骨架建一次，之后按 id 改文本） ================= */
+var COST_ROWS=[
+  {k:'use', n:'鲜穗交付量（千克）',                  note:'按实际产量计量'},
+  {k:'var', n:'变动责任成本（元）'},
+  {k:'fix', n:'可控固定成本（元）'},
+  {k:'tot', n:'责任成本合计（元）', hl:true},
+  {k:'unc', n:'不可控成本：折旧 140,000 ＋ 分摊管理费 40,000'}
+];
+var PROFIT_ROWS=[
+  {k:'rev',   n:'对外销售收入（元）'},
+  {k:'seed',  n:'减：鲜穗转入成本（转移价 × 耗用量）'},
+  {k:'proc',  n:'减：加工变动成本（7.60 元/件 × 产量）'},
+  {k:'cm',    n:'＝ 部门贡献毛益', hl:true},
+  {k:'ctl',   n:'减：可控固定制费（242,400 − 折旧 60,000）'},
+  {k:'ctlcm', n:'＝ 车间可控贡献', hl:true},
+  {k:'com',   n:'减：分摊共同固定成本'},
+  {k:'op',    n:'＝ 车间营业利润', hl:true}
+];
+var INV_ROWS=[
+  {k:'ta',   n:'全社经营资产（元）'},
+  {k:'op',   n:'全社营业利润（元）'},
+  {k:'r',    n:'最低报酬率'},
+  {k:'min',  n:'最低要求收益（经营资产 × 最低报酬率）'},
+  {k:'roi',  n:'＝ 投资报酬率（%）', hl:true},
+  {k:'ri',   n:'＝ 剩余收益（元）', hl:true}
+];
+(function buildTables(){
+  var i, html='';
+  for(i=0;i<COST_ROWS.length;i++){
+    html+='<tr'+(COST_ROWS[i].hl?' class="hl"':'')+'><td class="rh">'+COST_ROWS[i].n+'</td>';
+    for(var j=0;j<3;j++){ html+='<td class="num" id="c_'+COST_ROWS[i].k+'_'+j+'">？</td>'; }
+    html+='</tr>';
+  }
+  $('rpCost').querySelector('tbody').innerHTML=html;
+  html='';
+  for(i=0;i<PROFIT_ROWS.length;i++){
+    html+='<tr'+(PROFIT_ROWS[i].hl?' class="hl"':'')+'><td class="rh">'+PROFIT_ROWS[i].n+'</td><td class="num" id="p_'+PROFIT_ROWS[i].k+'">？</td></tr>';
+  }
+  $('rpProfit').querySelector('tbody').innerHTML=html;
+  html='';
+  for(i=0;i<INV_ROWS.length;i++){
+    html+='<tr'+(INV_ROWS[i].hl?' class="hl"':'')+'><td class="rh">'+INV_ROWS[i].n+'</td><td class="num" id="i_'+INV_ROWS[i].k+'">？</td></tr>';
+  }
+  $('rpInv').querySelector('tbody').innerHTML=html;
+})();
+function setCell(id,txt,cls){ var el=$(id); if(!el){ return; } el.textContent=txt; el.className=cls; }
+function signCls(v){ return v>0?'adv':(v<0?'fav':''); }
+
+/* ================= 转移价图（纵轴随数据自适应） ================= */
+var PTY={lo:400000,hi:760000};
+function xOf(pt){ return 72+(pt-0.4)/0.5*528; }
+function yOf(v){ return 262-(v-PTY.lo)/(PTY.hi-PTY.lo)*220; }
+function placeholderPt(r){
+  PTY.lo=400000; PTY.hi=760000;
+  var ids=['cvShop','cvAll'];
+  for(var i=0;i<2;i++){
+    var el=$(ids[i]);
+    el.setAttribute('stroke','#9db89d'); el.setAttribute('opacity','.45');
+    el.setAttribute('stroke-dasharray','6 5');
+  }
+  $('cvDotS').setAttribute('r',0); $('cvDotA').setAttribute('r',0);
+  $('cvLabS').textContent='？'; $('cvLabA').textContent='？';
+  $('cvLabS').setAttribute('y',yOf(r.opAll)-6);
+  $('cvLabA').setAttribute('y',yOf(r.opAll)+18);
+  $('legPt').hidden=false;
+  for(var k=0;k<7;k++){ $('cy'+k).textContent=fmt((PTY.lo+(PTY.hi-PTY.lo)*k/6)/10000,1); }
+}
+function scalePt(r){
+  var a=shopAt(0.40,P), b=shopAt(0.90,P), c=r.opAll;
+  var lo=Math.min(a,b,c), hi=Math.max(a,b,c);
+  var pad=(hi-lo)*0.18; if(pad<40000){ pad=40000; }
+  lo=lo-pad; hi=hi+pad;
+  lo=Math.floor(lo/50000)*50000; hi=Math.ceil(hi/50000)*50000;
+  if(hi-lo<200000){ hi=lo+200000; }
+  PTY.lo=lo; PTY.hi=hi;
+}
+function drawPt(r){
+  scalePt(r);
+  for(var k=0;k<7;k++){ $('cy'+k).textContent=fmt((PTY.lo+(PTY.hi-PTY.lo)*k/6)/10000,1); }
+  /* 两条线 */
+  var pts=[], i, p0;
+  for(i=0;i<=4;i++){
+    p0=0.4+i*0.125;
+    pts.push(Math.round(xOf(p0))+','+Math.round(yOf(shopAt(p0,P))));
+  }
+  var sh=$('cvShop');
+  sh.setAttribute('points',pts.join(' '));
+  sh.setAttribute('stroke','#2e7d32'); sh.removeAttribute('opacity'); sh.removeAttribute('stroke-dasharray');
+  var al=$('cvAll');
+  al.setAttribute('points','72,'+Math.round(yOf(r.opAll))+' 600,'+Math.round(yOf(r.opAll)));
+  al.setAttribute('stroke','#1565c0'); al.removeAttribute('opacity'); al.removeAttribute('stroke-dasharray');
+  /* 当前价竖线 + 两点 */
+  var x=Math.round(xOf(P.pt));
+  var nw=$('cvNow'); nw.setAttribute('d','M'+x+' 42 V262');
+  var ys=yOf(shopAt(P.pt,P)), ya=yOf(r.opAll);
+  $('cvDotS').setAttribute('cx',x); $('cvDotS').setAttribute('cy',Math.round(ys)); $('cvDotS').setAttribute('r',5);
+  $('cvDotA').setAttribute('cx',x); $('cvDotA').setAttribute('cy',Math.round(ya)); $('cvDotA').setAttribute('r',5);
+  var lx=Math.max(112,Math.min(566,x));
+  var lyS=Math.max(52,Math.min(250,Math.round(ys)-9));
+  var lyA=Math.round(ya)+20; if(lyA>252){ lyA=Math.round(ya)-14; }
+  $('cvLabS').setAttribute('x',lx); $('cvLabS').setAttribute('y',lyS);
+  $('cvLabS').textContent='车间 '+fmt(shopAt(P.pt,P)/10000,1)+' 万';
+  $('cvLabA').setAttribute('x',lx); $('cvLabA').setAttribute('y',lyA);
+  $('cvLabA').textContent='全社 '+fmt(r.opAll/10000,1)+' 万';
+  /* 下限刻度 */
+  var xl=Math.round(xOf(r.lower));
+  $('cvLowerG').querySelector('path').setAttribute('d','M'+xl+' 262 V254');
+  $('cvLowerT').setAttribute('x',xl);
+  $('cvLowerT').textContent='下限 '+r.lower.toFixed(2);
+  /* 标注显示 */
+  $('cvLabS').setAttribute('fill','#1b5e20');
+  $('cvLabA').setAttribute('fill','#1565c0');
+  $('legPt').hidden=true;
+  var box=$('ptBox');
+  box.classList.remove('reveal-anim'); void box.offsetWidth; box.classList.add('reveal-anim');
+}
+
+/* ================= 静态渲染 ================= */
+function renderStatic(r){
+  $('vQty').textContent=fmt(P.qty,0)+' 件';
+  $('vPrice').textContent=P.price.toFixed(1)+' 元/件';
+  $('vPt').textContent=P.pt.toFixed(2)+' 元/千克';
+  $('vAq').textContent=P.aq.toFixed(1)+' 千克/件';
+  $('vVc1').textContent=P.vc1.toFixed(2)+' 元/千克';
+  $('vF1').textContent=fmt(P.f1,0)+' 元';
+  $('vTa').textContent=fmt(P.ta/10000,0)+' 万元';
+  $('vR').textContent=P.r.toFixed(1)+'%';
+
+  /* 表一 成本中心 */
+  var cv={
+    use:[fmt(r.use,0),fmt(r.use,0),'—'],
+    var:[fmt(r.budVar,0),fmt(r.actVar,0),fmt(r.actVar-r.budVar,0)],
+    fix:[fmt(POL.f1bud,0),fmt(P.f1,0),fmt(r.fv,0)],
+    tot:[fmt(r.budTot,0),fmt(r.actTot,0),fmt(r.diff,0)],
+    unc:['—',fmt(POL.f1unc,0),'不列入考核']
+  };
+  var given={ 'use':[0,0,1], 'fix':[1,1,0], 'unc':[1,1,1] };
+  var j, k, cell, val, cls;
+  for(var ri=0;ri<COST_ROWS.length;ri++){
+    k=COST_ROWS[ri].k;
+    for(j=0;j<3;j++){
+      cell=$('c_'+k+'_'+j);
+      val=cv[k][j];
+      if(k==='unc'){
+        cell.textContent=val;
+        cell.className=(j===2?'note':'num');
+        continue;
+      }
+      if(st.resolved){
+        cell.textContent=val;
+        cls='num';
+        if(j===2){
+          if(k==='tot'){ cls+=' '+signCls(r.diff); }
+          else if(k==='var'){ cls+=' '+signCls(r.actVar-r.budVar); }
+          else if(k==='fix'){ cls+=' '+signCls(r.fv); }
+        }
+        cell.className=cls;
+      }else if(given[k]&&given[k][j]){
+        cell.textContent=val;
+        cell.className='num';
+      }else{
+        cell.textContent='？';
+        cell.className='num q';
+      }
+    }
+  }
+
+  /* 表二 利润中心 */
+  var pv={ rev:r.rev, seed:r.seedCost, proc:r.procVar, cm:r.cm, ctl:POL.fohCTL,
+           ctlcm:r.ctlCm, com:POL.common, op:r.opShop };
+  var pgiven={ ctl:1, com:1 };
+  for(ri=0;ri<PROFIT_ROWS.length;ri++){
+    k=PROFIT_ROWS[ri].k; cell=$('p_'+k);
+    if(st.resolved){ cell.textContent=fmt(pv[k],0); cell.className='num'; }
+    else if(pgiven[k]){ cell.textContent=fmt(pv[k],0); cell.className='num'; }
+    else{ cell.textContent='？'; cell.className='num q'; }
+  }
+
+  /* 表三 投资中心 */
+  var iv={ ta:P.ta, op:r.opAll, r:P.r.toFixed(1)+'%', min:r.minReq, roi:fmt2(r.roi*100), ri:r.ri };
+  var igiven={ ta:1, r:1 };
+  for(ri=0;ri<INV_ROWS.length;ri++){
+    k=INV_ROWS[ri].k; cell=$('i_'+k);
+    if(st.resolved){ cell.textContent=(k==='ta'||k==='op'||k==='min'||k==='ri')?fmt(iv[k],0):iv[k]; cell.className='num'; }
+    else if(igiven[k]){ cell.textContent=(k==='ta')?fmt(iv[k],0):iv[k]; cell.className='num'; }
+    else{ cell.textContent='？'; cell.className='num q'; }
+  }
+
+  /* 指标卡 */
+  if(st.resolved){
+    $('vDiff').textContent=fmt(r.diff,0); $('vDiff').classList.remove('q');
+    $('vCm').textContent=fmt(r.cm,0); $('vCm').classList.remove('q');
+    $('vRoi').textContent=fmt2(r.roi*100); $('vRoi').classList.remove('q');
+    $('vRi').textContent=fmt(r.ri,0); $('vRi').classList.remove('q');
+    $('mcDiff').classList.toggle('bad', r.diff>0);
+    $('mcDiff').classList.toggle('good', r.diff<=0);
+  }else{
+    ['vDiff','vCm','vRoi','vRi'].forEach(function(id){ $(id).textContent='？'; $(id).classList.add('q'); });
+    $('mcDiff').classList.remove('good','bad');
+  }
+
+  /* 代入式提示：只给公式与已知量，结果留白 */
+  $('qhDiff').innerHTML='责任预算要按<b>实际交付量</b>重编：交付量＝产量 '+fmt(P.qty,0)+' 件×单耗 '+P.aq.toFixed(1)+' 千克＝<b>?</b> 千克；变动预算＝0.42×交付量，再加可控固定预算 90,000 元。实际＝'+P.vc1.toFixed(2)+'×交付量＋实际可控固定 '+fmt(P.f1,0)+' 元。差异＝实际−预算，正数为不利，负数为有利。';
+  $('qhSplit').innerHTML='价格差异＝（实际单价 '+P.vc1.toFixed(2)+'−标准 0.42）×实际交付量；固定成本差异＝实际可控固定 '+fmt(P.f1,0)+'−预算 90,000。两个差异相加应等于第一问的总差异——对不上就说明交付量算错了。';
+  $('qhCm').innerHTML='部门贡献毛益＝对外销售收入（'+fmt(P.qty,0)+' 件×'+P.price.toFixed(1)+' 元）−鲜穗转入成本（转移价 '+P.pt.toFixed(2)+'×耗用量）−加工变动成本（7.60 元/件×产量）。注意：鲜穗转入成本用的是<b>转移价</b>，不是大田组的实际成本。';
+  $('qhOp').innerHTML='车间营业利润＝部门贡献毛益−可控固定制费 182,400−分摊共同固定成本 120,000。可控固定制费＝固定制费 242,400−折旧 60,000，折旧不列入车间考核。';
+  $('qhRoi').innerHTML='投资报酬率＝全社营业利润÷经营资产 '+fmt(P.ta,0)+' 元。全社营业利润要按全社口径归集：收入−大田组<b>实际责任成本</b>（不是转移价）−加工变动成本−可控固定制费−折旧与分摊管理费 180,000−分摊共同固定成本 120,000。';
+  $('qhRi').innerHTML='剩余收益＝全社营业利润−经营资产×最低报酬率（'+P.r.toFixed(1)+'%）。先算“最低要求收益”，再看营业利润超出它多少。';
+  syncPresets();
+}
+
+/* ================= 进度步骤 ================= */
+function setStep(n){
+  var els=document.querySelectorAll('#steps .step');
+  for(var i=0;i<els.length;i++){
+    var s=i+1;
+    els[i].classList.toggle('done', s<n);
+    els[i].classList.toggle('cur', s===n);
+  }
+}
+
+/* ================= 轮次控制 ================= */
+var INPUT_IDS=['inpDiff','inpPv','inpFv','inpCm','inpOp','inpRoi','inpRi','inpAllOp','inpShop70'];
+function resetRound(byParam){
+  st.submitted=false; st.resolved=false;
+  st.t={diff:0,split:0,cm:0,op:0,roi:0,ri:0,bonus:0};
+  st.ok={diff:false,split:false,cm:false,op:false,roi:false,ri:false,bonus:false};
+  st.score=0;
+  $('revealCard').hidden=true;
+  ['fbDiff','fbSplit','fbCm','fbOp','fbRoi','fbRi','fbBonus'].forEach(function(id){ $(id).hidden=true; });
+  ['resDiff','resSplit','resCm','resOp','resRoi','resRi','resBonus'].forEach(function(id){ $(id).hidden=true; });
+  INPUT_IDS.forEach(function(id){ $(id).disabled=false; $(id).value=''; });
+  $('btnSubmit').disabled=false;
+  lockExport(true);
+  setStep(2);
+  var r=calc(P);
+  placeholderPt(r);
+  renderStatic(r);
+  if(byParam){ toast('参数已变动，本轮作答已重置'); }
+}
+
+/* ================= 提交与判定 ================= */
+function numOf(id){ var v=$(id).value.replace(/[^\d.\-]/g,''); return parseFloat(v); }
+function filled(id){ return $(id).value.replace(/\s/g,'')!==''; }
+function near(a,b){
+  if(!isFinite(a)){ return false; }
+  var denom=Math.max(Math.abs(b),1e-9);
+  return Math.abs(a-b)/denom<=0.005 || Math.abs(a-b)<=0.05;
+}
+function partialHint(fbId,ids,names){
+  var any=false;
+  for(var i=0;i<ids.length;i++){ if(filled(ids[i])){ any=true; } }
+  if(any&&!st.submitted){
+    var fb=$(fbId); fb.hidden=false; fb.className='fb bad';
+    fb.innerHTML='这一问的 '+ids.length+' 个空（'+names+'）要全部填上再核对。';
+  }
+}
+function gradeQ(key,fbId,parts,labelOk,labelAns,hints){
+  var fb=$(fbId), empty=0, i;
+  for(i=0;i<parts.length;i++){ if(!filled(parts[i].id)){ empty++; } }
+  if(empty>0){
+    if(!st.submitted){
+      fb.hidden=false; fb.className='fb bad';
+      fb.innerHTML='这一问的 '+parts.length+' 个空要全部填上再核对（还差 '+empty+' 个）。';
+    }
+    return false;
+  }
+  if(st.t[key]>=3){ return false; }
+  fb.hidden=false;
+  var wrong=-1;
+  for(i=0;i<parts.length;i++){ if(!near(numOf(parts[i].id),parts[i].ans)){ wrong=i; break; } }
+  if(wrong<0){
+    st.ok[key]=true;
+    fb.className='fb ok';
+    fb.innerHTML=labelOk;
+    for(i=0;i<parts.length;i++){ $(parts[i].id).disabled=true; }
+    return true;
+  }
+  st.t[key]++;
+  if(st.t[key]>=3){
+    fb.className='fb bad';
+    fb.innerHTML=labelAns;
+    for(i=0;i<parts.length;i++){ $(parts[i].id).disabled=true; }
+  }else{
+    fb.className='fb bad';
+    fb.innerHTML='不对，再算一次。'+hints[st.t[key]-1];
+  }
+  return false;
+}
+
+function grade(){
+  if(st.resolved){ return; }
+  var r=calc(P), anyAction=false;
+
+  /* 问1 责任成本差异 */
+  if(!st.ok.diff){
+    if(filled('inpDiff')){
+      anyAction=true;
+      gradeQ('diff','fbDiff',[{id:'inpDiff',ans:r.diff}],
+        '计算正确：责任成本差异 '+fmt(r.diff,0)+' 元（'+(r.diff>0?'不利':'有利')+'），容差核对通过。',
+        '三次未算对，正确答案是 '+fmt(r.diff,0)+' 元（'+(r.diff>0?'不利':'有利')+'），推导看下方分步过程。',
+        ['先算交付量＝产量×单耗；责任预算＝0.42×交付量＋90,000。',
+         '实际责任成本＝实际单价×交付量＋实际可控固定；差异＝实际−预算。']);
+    }else{ partialHint('fbDiff',['inpDiff'],'责任成本差异'); }
+  }
+
+  /* 问2 差异拆解 */
+  if(!st.ok.split){
+    if(filled('inpPv')&&filled('inpFv')){
+      anyAction=true;
+      gradeQ('split','fbSplit',[{id:'inpPv',ans:r.pv},{id:'inpFv',ans:r.fv}],
+        '计算正确：价格差异 '+fmt(r.pv,0)+' 元、固定成本差异 '+fmt(r.fv,0)+' 元，两项相加正好等于总差异 '+fmt(r.diff,0)+' 元。',
+        '三次未算对，正确答案是：价格差异 '+fmt(r.pv,0)+' 元、固定成本差异 '+fmt(r.fv,0)+' 元。',
+        ['价格差异＝（'+P.vc1.toFixed(2)+'−0.42）×交付量。',
+         '固定成本差异＝'+fmt(P.f1,0)+'−90,000。']);
+    }else{ partialHint('fbSplit',['inpPv','inpFv'],'价格差异与固定成本差异'); }
+  }
+
+  /* 问3 部门贡献毛益 */
+  if(!st.ok.cm){
+    if(filled('inpCm')){
+      anyAction=true;
+      gradeQ('cm','fbCm',[{id:'inpCm',ans:r.cm}],
+        '计算正确：部门贡献毛益 '+fmt(r.cm,0)+' 元，容差核对通过。',
+        '三次未算对，正确答案是 '+fmt(r.cm,0)+' 元，推导看下方分步过程。',
+        ['先算收入＝'+fmt(P.qty,0)+'×'+P.price.toFixed(1)+'；再减鲜穗转入 '+fmt(r.use,0)+'×'+P.pt.toFixed(2)+'。',
+         '再减加工变动 7.60×'+fmt(P.qty,0)+'。三项相减即得。']);
+    }else{ partialHint('fbCm',['inpCm'],'部门贡献毛益'); }
+  }
+
+  /* 问4 车间营业利润 */
+  if(!st.ok.op){
+    if(filled('inpOp')){
+      anyAction=true;
+      gradeQ('op','fbOp',[{id:'inpOp',ans:r.opShop}],
+        '计算正确：车间营业利润 '+fmt(r.opShop,0)+' 元，容差核对通过。',
+        '三次未算对，正确答案是 '+fmt(r.opShop,0)+' 元，推导看下方分步过程。',
+        ['贡献毛益 '+fmt(r.cm,0)+'−可控固定制费 182,400。',
+         '再减分摊共同固定成本 120,000。两步都别忘了。']);
+    }else{ partialHint('fbOp',['inpOp'],'车间营业利润'); }
+  }
+
+  /* 问5 投资报酬率 */
+  if(!st.ok.roi){
+    if(filled('inpRoi')){
+      anyAction=true;
+      gradeQ('roi','fbRoi',[{id:'inpRoi',ans:r.roi*100}],
+        '计算正确：投资报酬率 '+fmt2(r.roi*100)+'%，容差核对通过。',
+        '三次未算对，正确答案是 '+fmt2(r.roi*100)+'%，推导看下方分步过程。',
+        ['分子：全社营业利润＝收入−大田组实际成本 '+fmt(r.actTot,0)+'−加工变动 '+fmt(r.procVar,0)+'−182,400−300,000。',
+         '分母：经营资产 '+fmt(P.ta,0)+'。相除后乘 100 换成百分数。']);
+    }else{ partialHint('fbRoi',['inpRoi'],'投资报酬率'); }
+  }
+
+  /* 问6 剩余收益 */
+  if(!st.ok.ri){
+    if(filled('inpRi')){
+      anyAction=true;
+      gradeQ('ri','fbRi',[{id:'inpRi',ans:r.ri}],
+        '计算正确：剩余收益 '+fmt(r.ri,0)+' 元，容差核对通过。',
+        '三次未算对，正确答案是 '+fmt(r.ri,0)+' 元，推导看下方分步过程。',
+        ['先算最低要求收益＝'+fmt(P.ta,0)+'×'+P.r.toFixed(1)+'%。',
+         '剩余收益＝全社营业利润−最低要求收益。']);
+    }else{ partialHint('fbRi',['inpRi'],'剩余收益'); }
+  }
+
+  /* 加分题 */
+  if(!st.ok.bonus){
+    if(filled('inpAllOp')&&filled('inpShop70')){
+      anyAction=true;
+      var s70=shopAt(0.70,P);
+      gradeQ('bonus','fbBonus',[{id:'inpAllOp',ans:r.opAll},{id:'inpShop70',ans:s70}],
+        '加分题正确：全社营业利润 '+fmt(r.opAll,0)+' 元；转移价 0.70 时车间营业利润 '+fmt(s70,0)+' 元——车间少了 '+fmt(r.opShop-s70,0)+' 元，全社一分没变。',
+        '三次未答对，正确答案：全社营业利润 '+fmt(r.opAll,0)+' 元；转移价 0.70 时车间 '+fmt(s70,0)+' 元。',
+        ['全社口径与第五问的分子一致，直接填同一个数。',
+         '转移价 0.70 时鲜穗转入成本变成 '+fmt(r.use,0)+'×0.70，其余各项不动。']);
+    }else{ partialHint('fbBonus',['inpAllOp','inpShop70'],'全社营业利润与转移价 0.70 时的车间利润'); }
+  }
+
+  if(!anyAction){ toast('七项都作答完才能提交'); return; }
+  st.submitted=true;
+  setStep(3);
+  var allDone=true;
+  ITEM_KEYS.forEach(function(k){ if(!(st.ok[k]||st.t[k]>=3)){ allDone=false; } });
+  if(allDone){ resolveAll(r); }
+}
+
+/* ================= 完全揭晓 ================= */
+function resolveAll(r){
+  st.resolved=true;
+  $('revealCard').hidden=false;
+  $('btnSubmit').disabled=true;
+  setStep(4);
+
+  /* 分步一 */
+  $('sUseF').innerHTML='＝'+fmt(P.qty,0)+' 件 × '+P.aq.toFixed(1)+' 千克 ＝';
+  $('sUse').textContent=fmt(r.use,0);
+  $('sBudVarF').innerHTML='＝0.42 × '+fmt(r.use,0)+' ＝';
+  $('sBudVar').textContent=fmt(r.budVar,0);
+  $('sBudF').innerHTML='＝'+fmt(r.budVar,0)+' ＋ 90,000 ＝';
+  $('sBud').textContent=fmt(r.budTot,0);
+  $('sActF').innerHTML='＝'+P.vc1.toFixed(2)+' × '+fmt(r.use,0)+' ＋ '+fmt(P.f1,0)+' ＝';
+  $('sAct').textContent=fmt(r.actTot,0);
+  $('sDiffF').innerHTML='＝'+fmt(r.actTot,0)+' − '+fmt(r.budTot,0)+' ＝';
+  $('sDiff').textContent=fmt(r.diff,0);
+  $('sPv').textContent=fmt(r.pv,0);
+  $('sFv').textContent=fmt(r.fv,0);
+  $('sQv').textContent=fmt(r.qv,0);
+  $('sAqShow').textContent=P.aq.toFixed(1);
+  $('sQtyShow').textContent=fmt(P.qty,0);
+  $('sQvKg').textContent=fmt((P.aq-POL.matQ)*P.qty,0);
+  $('sQv2').textContent=fmt(r.qv,0);
+
+  /* 分步二 */
+  $('sRevF').innerHTML='＝'+fmt(P.qty,0)+' × '+P.price.toFixed(1)+' ＝';
+  $('sRev').textContent=fmt(r.rev,0);
+  $('sSeedF').innerHTML='＝'+P.pt.toFixed(2)+' × '+fmt(r.use,0)+' ＝';
+  $('sSeed').textContent=fmt(r.seedCost,0);
+  $('sProcF').innerHTML='＝7.60 × '+fmt(P.qty,0)+' ＝';
+  $('sProc').textContent=fmt(r.procVar,0);
+  $('sCmF').innerHTML='＝'+fmt(r.rev,0)+' − '+fmt(r.seedCost,0)+' − '+fmt(r.procVar,0)+' ＝';
+  $('sCm').textContent=fmt(r.cm,0);
+  $('sCtlF').innerHTML='＝242,400 − 60,000 ＝';
+  $('sCtl').textContent=fmt(POL.fohCTL,0);
+  $('sCtlCm').textContent=fmt(r.ctlCm,0);
+  $('sComF').innerHTML='＝合作社分摊 ＝';
+  $('sCom').textContent=fmt(POL.common,0);
+  $('sOpF').innerHTML='＝'+fmt(r.ctlCm,0)+' − '+fmt(POL.common,0)+' ＝';
+  $('sOp').textContent=fmt(r.opShop,0);
+
+  /* 分步三 */
+  $('sAllF').innerHTML='＝'+fmt(r.rev,0)+' − '+fmt(r.actTot,0)+' − '+fmt(r.procVar,0)+' − 182,400 − 300,000 ＝';
+  $('sAll').textContent=fmt(r.opAll,0);
+  $('sTaF').innerHTML='＝土地＋车间设备＋冷库＋流动资金 ＝';
+  $('sTa').textContent=fmt(P.ta,0);
+  $('sRoiF').innerHTML='＝'+fmt(r.opAll,0)+' ÷ '+fmt(P.ta,0)+' ＝';
+  $('sRoi').textContent=fmt2(r.roi*100);
+  $('sMinF').innerHTML='＝'+fmt(P.ta,0)+' × '+P.r.toFixed(1)+'% ＝';
+  $('sMin').textContent=fmt(r.minReq,0);
+  $('sRiF').innerHTML='＝'+fmt(r.opAll,0)+' − '+fmt(r.minReq,0)+' ＝';
+  $('sRi').textContent=fmt(r.ri,0);
+  $('sBridge').innerHTML=fmt(r.opShop,0)+' ＋ ('+fmt(r.seedCost,0)+' − '+fmt(r.actTot,0)+') − '+fmt(POL.f1unc,0)+' ＝ <b>'+fmt(r.bridge,0)+'</b> 元，与全社营业利润 '+fmt(r.opAll,0)+' 元一致';
+
+  /* 三层责任利润对照 */
+  var tb='';
+  tb+='<tr><td>销售毛利</td><td>收入 −（鲜穗转入＋加工变动＋可控固定制费）</td><td class="num">'+fmt(r.grossProfit,0)+'</td><td>扣掉生产成本后，这条产品线还剩多少</td></tr>';
+  tb+='<tr><td>部门贡献毛益</td><td>收入 − 鲜穗转入 − 加工变动</td><td class="num">'+fmt(r.cm,0)+'</td><td>不管固定成本，这条线本身贡献多少</td></tr>';
+  tb+='<tr class="better"><td>营业利润</td><td>贡献毛益 − 可控固定 − 分摊共同固定</td><td class="num">'+fmt(r.opShop,0)+'</td><td>所有该背的固定都背上，还剩多少</td></tr>';
+  $('threeBody').innerHTML=tb;
+
+  /* 转移价上下限 */
+  var idleT=r.use/1000, capT=POL.cap/1000;
+  var pb='';
+  if(r.idle>=0){
+    pb+='<tr class="better"><td>有闲置产能（当前）</td><td class="num">'+r.lower.toFixed(2)+' 元/千克</td><td class="num">'+r.upper.toFixed(2)+'</td><td>产能 '+capT+' 吨、需求 '+fmt(idleT,1)+' 吨，闲置 '+fmt(r.idle/1000,1)+' 吨。下限＝单位变动成本，只要不低于它，大田组的投入要素成本收得回来</td></tr>';
+    pb+='<tr><td>无闲置产能（需求达产能）</td><td class="num">'+POL.matP.toFixed(2)+' 元/千克</td><td class="num">'+POL.matP.toFixed(2)+'</td><td>让出外销的每千克贡献 '+(POL.matP-POL.vc1std).toFixed(2)+' 元必须由转移价补偿，下限升到市场价</td></tr>';
+  }else{
+    pb+='<tr><td>有闲置产能（产能充足时）</td><td class="num">'+POL.vc1std.toFixed(2)+' 元/千克</td><td class="num">'+POL.matP.toFixed(2)+'</td><td>下限＝单位变动成本，合作社整体不亏即可</td></tr>';
+    pb+='<tr class="better"><td>无闲置产能（当前）</td><td class="num">'+r.lower.toFixed(2)+' 元/千克</td><td class="num">'+r.upper.toFixed(2)+'</td><td>产能 '+capT+' 吨、需求已到 '+fmt(idleT,1)+' 吨，超出 '+fmt(-r.idle/1000,1)+' 吨。下限＝变动成本＋机会成本，等于市场价</td></tr>';
+  }
+  $('ptBody').innerHTML=pb;
+  var ptMsg='当前转移价 '+P.pt.toFixed(2)+' 元/千克，';
+  if(P.pt<r.lower){
+    ptMsg+='<b style="color:#c62828">低于下限 '+r.lower.toFixed(2)+'</b>——大田组连投入要素成本都收不回来，作为成本中心它没有动力把产量做足；理事会应把结算价抬到 '+r.lower.toFixed(2)+' 元以上。';
+  }else if(P.pt>r.upper){
+    ptMsg+='<b style="color:#c62828">高于市场价 '+r.upper.toFixed(2)+'</b>——车间宁可外购，内部供应关系会被架空；除非鲜穗有品质或供应稳定性上的额外价值。';
+  }else{
+    ptMsg+='落在 ['+r.lower.toFixed(2)+', '+r.upper.toFixed(2)+'] 区间内，属于可谈范围：定高定低只改变利润在田里与车间之间的分配，全社利润不变。';
+  }
+  $('ptNow').innerHTML=ptMsg;
+
+  /* 如果当初 */
+  var s70=shopAt(0.70,P);
+  var ta2=P.ta+1000000, op2=r.opAll, roi2=ta2>0?op2/ta2*100:0, ri2=op2-ta2*(P.r/100);
+  var projInv=400000, projOp=60000;
+  var roi3=(r.opAll+projOp)/(P.ta+projInv)*100, ri3=(r.opAll+projOp)-(P.ta+projInv)*(P.r/100);
+  var wb='';
+  wb+='<tr><td>转移价定在 0.70 元/千克（对照当前价 '+P.pt.toFixed(2)+'）</td><td class="num">车间利润 '+fmt(s70,0)+' 元（'+fmt(s70-r.opShop,0)+'）</td><td>利润被搬到大田组一侧，全社营业利润仍是 '+fmt(r.opAll,0)+' 元——转移价不创造价值，只分配价值</td></tr>';
+  wb+='<tr><td>经营资产再增 100 万元</td><td class="num">投资报酬率 '+fmt2(roi2)+'%</td><td>分子不变、分母变大，指标立刻变脸。这就是“资产虚增版”要提醒的事：经营资产的口径必须先说清</td></tr>';
+  wb+='<tr class="better"><td>承接冷链扩容（投 40 万、年增利 6 万）</td><td class="num">项目报酬率 '+fmt2(projOp/projInv*100)+'%</td><td>项目报酬率高于最低要求 '+P.r.toFixed(1)+'%，该接；但本中心报酬率会从 '+fmt2(r.roi*100)+'% 降到 '+fmt2(roi3)+'%，按报酬率考核经理会拒接；剩余收益由 '+fmt(r.ri,0)+' 升到 '+fmt(ri3,0)+' 元，按剩余收益考核他会接</td></tr>';
+  $('whatIfBody').innerHTML=wb;
+
+  /* 逐项结果 */
+  function res(id,key,txtOk,txtBad){
+    var el=$(id); el.hidden=false;
+    if(st.ok[key]){ el.className='fb ok'; el.innerHTML=txtOk; }
+    else{ el.className='fb bad'; el.innerHTML=txtBad; }
+  }
+  res('resDiff','diff','第一问 · <b>计算正确</b>：责任成本差异 '+fmt(r.diff,0)+' 元（'+(r.diff>0?'不利':'有利')+'）。','第一问 · <b>未算对</b>，推导见上。');
+  res('resSplit','split','第二问 · <b>计算正确</b>：价差 '+fmt(r.pv,0)+'＋固定差异 '+fmt(r.fv,0)+' 元。','第二问 · <b>未算对</b>，推导见上。');
+  res('resCm','cm','第三问 · <b>计算正确</b>：部门贡献毛益 '+fmt(r.cm,0)+' 元。','第三问 · <b>未算对</b>，推导见上。');
+  res('resOp','op','第四问 · <b>计算正确</b>：车间营业利润 '+fmt(r.opShop,0)+' 元。','第四问 · <b>未算对</b>，推导见上。');
+  res('resRoi','roi','第五问 · <b>计算正确</b>：投资报酬率 '+fmt2(r.roi*100)+'%。','第五问 · <b>未算对</b>，推导见上。');
+  res('resRi','ri','第六问 · <b>计算正确</b>：剩余收益 '+fmt(r.ri,0)+' 元。','第六问 · <b>未算对</b>，推导见上。');
+  res('resBonus','bonus','加分题 · <b>正确</b>：全社 '+fmt(r.opAll,0)+' 元；转移价 0.70 时车间 '+fmt(s70,0)+' 元。','加分题 · <b>未答对</b>，推导见上。');
+
+  /* 结局叙事 */
+  $('endingText').innerHTML=buildEnding(r,s70,roi3,ri3);
+
+  /* 计分 */
+  function itemScore(pts,tries){ if(tries===0){ return pts; } return tries===1?Math.round(pts*0.5):Math.round(pts*0.3); }
+  var sc=0, firstAll=true;
+  ITEM_KEYS.forEach(function(k){
+    sc+=itemScore(ITEM_PTS[k],st.t[k]);
+    if(!st.ok[k]||st.t[k]>0){ firstAll=false; }
+  });
+  if(firstAll){ sc+=10; }
+  st.score=sc;
+  $('scoreVal').textContent=sc;
+  var wd=$('scoreWord');
+  if(sc>=90){ wd.textContent='优秀'; wd.className='word good'; }
+  else if(sc>=60){ wd.textContent='合格'; wd.className='word mid'; }
+  else{ wd.textContent='待改进'; wd.className='word low'; }
+  var isBest=sc>st.best;
+  if(isBest){ st.best=sc; saveBest(sc); }
+  $('bestVal').textContent='历史最佳 '+st.best+' 分'+(isBest?'（新纪录）':'');
+
+  lockExport(false);
+  renderStatic(r);
+  drawPt(r);
+  buildCard();
+}
+function buildEnding(r,s70,roi3,ri3){
+  var p=[];
+  p.push('三张报告摆上理事会的桌：大田组责任成本超支 '+fmt(r.diff,0)+' 元，其中价差 '+fmt(r.pv,0)+' 元、固定成本超支 '+fmt(r.fv,0)+' 元；另有 '+fmt(r.qv,0)+' 元是多耗鲜穗造成的，按可控性记在加工车间——这一笔分对了，责任链才算立住。');
+  p.push('车间这边，收入 '+fmt(r.rev,0)+' 元、部门贡献毛益 '+fmt(r.cm,0)+' 元、营业利润 '+fmt(r.opShop,0)+' 元。三层数字一层比一层小，考核主任该用哪一层，理事会得先说定：用贡献毛益，他管不到折旧；用营业利润，他才会为占用的产能操心。');
+  p.push('全社营业利润 '+fmt(r.opAll,0)+' 元、经营资产 '+fmt(P.ta/10000,0)+' 万元，投资报酬率 '+fmt2(r.roi*100)+'%、剩余收益 '+fmt(r.ri,0)+' 元。报酬率高于最低要求 '+P.r.toFixed(1)+'%，账是站得住的。');
+  var d70=r.opShop-s70;
+  var dTxt=(d70>0)?('少 '+fmt(d70,0)+' 元'):((d70<0)?('多 '+fmt(-d70,0)+' 元'):'与原价持平');
+  p.push('最值得记住的是这一笔：把结算价定在 0.70 元/千克，车间营业利润变成 '+fmt(s70,0)+' 元（'+dTxt+'），全社营业利润仍是 '+fmt(r.opAll,0)+' 元，一分没动。转移价是内部的一把尺，量的是分配的公平，不是价值的大小。也正因如此，冷链扩容那个项目（报酬率 15%、高于底线）才会被报酬率指标挡在门外——换剩余收益看，经理就愿意接了。');
+  p.push('下一步不是算得更细，而是把口径写进制度：可控成本清单、结算价区间、考核用哪一层指标、分摊比例多久复核一次。口径不定，明年这盘账还会糊涂。');
+  var html='';
+  for(var i=0;i<p.length;i++){ html+='<p>'+p[i]+'</p>'; }
+  return html;
+}
+
+/* ================= 决策卡导出 ================= */
+function lockExport(on){
+  $('exportCard').classList.toggle('locked',on);
+  $('lockNote').hidden=!on;
+  $('exportBody').hidden=on;
+}
+function buildCard(){
+  var r=calc(P);
+  var who=$('inpName').value.replace(/^\s+|\s+$/g,'')||'（未填）';
+  var now=new Date();
+  function pad(n){ return (n<10?'0':'')+n; }
+  var ts=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate())+' '+pad(now.getHours())+':'+pad(now.getMinutes());
+  var idleTxt=(r.idle>=0)?('有闲置产能，闲置 '+fmt(r.idle/1000,1)+' 吨'):('无闲置产能，缺口 '+fmt(-r.idle/1000,1)+' 吨');
+  var adv=[];
+  adv.push('结论：大田组责任成本差异 '+fmt(r.diff,0)+' 元（'+(r.diff>0?'不利':'有利')+'），其中价差 '+fmt(r.pv,0)+'、固定成本差异 '+fmt(r.fv,0)+'；多耗鲜穗 '+fmt(r.qv,0)+' 元按可控性归加工车间。车间部门贡献毛益 '+fmt(r.cm,0)+' 元、营业利润 '+fmt(r.opShop,0)+' 元。全社投资报酬率 '+fmt2(r.roi*100)+'%、剩余收益 '+fmt(r.ri,0)+' 元。');
+  adv.push('抓手：① 把“可控成本清单”写进责任书——折旧与合作社交付的管理费不进班组考核，避免班组为不可控成本背锅；② 结算价按产能状态定区间，当前 '+idleTxt+'，合理区间为 ['+r.lower.toFixed(2)+', '+r.upper.toFixed(2)+'] 元/千克；③ 考核指标一层层对上去：班组看责任成本、车间看营业利润、理事会看剩余收益，避免用报酬率挡住该接的项目。');
+  adv.push('监控线：鲜穗单耗 '+P.aq.toFixed(1)+' 千克/件（标准 5.0）、大田组单位变动成本 '+P.vc1.toFixed(2)+' 元/千克（标准 0.42）、结算价 '+P.pt.toFixed(2)+' 元/千克、经营资产 '+fmt(P.ta/10000,0)+' 万元——任一条走坏，责任报告上立刻显形。');
+  var L=[];
+  L.push('经营决策卡｜责任会计 · 三类责任中心与内部转移价格');
+  L.push('姓名/学号：'+who);
+  L.push('生成时间：'+ts);
+  L.push('————————————');
+  L.push('【问题】金穗农业合作社把速冻玉米粒产业链切成三个责任中心（大田组＝成本中心、加工车间＝利润中心、全社＝投资中心）。在产量 '+fmt(P.qty,0)+' 件、售价 '+P.price.toFixed(1)+' 元/件、鲜穗结算价 '+P.pt.toFixed(2)+' 元/千克下，大田组的责任成本差异该由谁背？车间真实贡献多少？全社的投资报酬率与剩余收益说明了什么？');
+  L.push('【假设】① 划分：大田组只背可控成本（种子化肥农药、田间作业），折旧与合作社交付管理费不列考核；加工车间按结算价购入鲜穗、对外销售成品；全社对资产与利润负责；② 鲜穗 '+P.aq.toFixed(1)+' 千克/件，标准单耗 5 千克、标准单位变动成本 0.42 元/千克，可控固定预算 90,000 元，实际 '+fmt(P.f1,0)+' 元；③ 加工变动 7.60 元/件（人工 6.00＋变制 1.60），可控固定制费 182,400 元（242,400−折旧 60,000），分摊共同固定 120,000 元；④ 不可控成本 180,000 元（折旧 140,000＋分摊管理费 40,000）；⑤ 鲜穗产能 600 吨，当前'+idleTxt+'；⑥ 经营资产 '+fmt(P.ta,0)+' 元，最低报酬率 '+P.r.toFixed(1)+'%。');
+  L.push('【指标变化】责任预算 '+fmt(r.budTot,0)+' 元、实际责任成本 '+fmt(r.actTot,0)+' 元、责任成本差异 '+fmt(r.diff,0)+' 元（价差 '+fmt(r.pv,0)+'＋固定差异 '+fmt(r.fv,0)+'）；用量差异 '+fmt(r.qv,0)+' 元归加工车间。车间：收入 '+fmt(r.rev,0)+' 元、鲜穗转入 '+fmt(r.seedCost,0)+' 元、加工变动 '+fmt(r.procVar,0)+' 元、部门贡献毛益 '+fmt(r.cm,0)+' 元、可控贡献 '+fmt(r.ctlCm,0)+' 元、营业利润 '+fmt(r.opShop,0)+' 元。全社：营业利润 '+fmt(r.opAll,0)+' 元、投资报酬率 '+fmt2(r.roi*100)+'%、最低要求收益 '+fmt(r.minReq,0)+' 元、剩余收益 '+fmt(r.ri,0)+' 元。交叉验算：结算价提到 0.70 时车间营业利润 '+fmt(shopAt(0.70,P),0)+' 元，全社营业利润不变。');
+  L.push('【经营建议】'+adv.join(''));
+  var riskTxt=($('inpRisk')&&$('inpRisk').value.trim())||'（尚未填写风险责任，请在决策卡上方补写）';
+  L.push('【风险责任】示范：① 责任归属风险：多耗的鲜穗若记在大田组头上，班组会拒收考核、责任链就断了——由会计芳姐负责按「谁可控谁承担」每月复核责任报告，并把用量差异单列给加工车间；我的判断：'+riskTxt);
+  L.push('————————————');
+  L.push('自评：本场得分 '+st.score+' 分（'+$('scoreWord').textContent+'）。');
+  $('cardArea').value=L.join('\n');
+}
+function copyCard(){
+  var text=$('cardArea').value;
+  var ta=document.createElement('textarea');
+  ta.value=text; ta.style.position='fixed'; ta.style.left='-9999px'; ta.style.top='0';
+  document.body.appendChild(ta); ta.select();
+  var ok=false;
+  try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+  document.body.removeChild(ta);
+  if(ok){ toast('决策卡已复制到剪贴板'); }
+  else{
+    $('cardArea').focus();
+    if($('cardArea').select){ $('cardArea').select(); }
+    toast('自动复制未成功，已为你选中全文，请直接复制');
+  }
+  setStep(5);
+}
+function downloadCard(){
+  try{
+    var blob=new Blob([$('cardArea').value],{type:'text/plain;charset=utf-8'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    var who=$('inpName').value.replace(/^\s+|\s+$/g,'');
+    a.download=(who?who:'决策卡')+'-责任会计-决策卡.txt';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ try{ URL.revokeObjectURL(a.href); }catch(e){} },1000);
+    toast('决策卡文本已开始下载');
+  }catch(e){
+    copyCard();
+  }
+  setStep(5);
+}
+
+/* ================= 事件绑定 ================= */
+function syncSliders(){
+  $('sldQty').value=String(P.qty);
+  $('sldPrice').value=String(P.price);
+  $('sldPt').value=String(P.pt);
+  $('sldAq').value=String(P.aq);
+  $('sldVc1').value=String(P.vc1);
+  $('sldF1').value=String(P.f1);
+  $('sldTa').value=String(P.ta);
+  $('sldR').value=String(P.r);
+}
+function onParamChange(){
+  if(st.submitted){ resetRound(true); }
+  else{ var r=calc(P); placeholderPt(r); renderStatic(r); }
+}
+function bindSlider(id,key,parse){
+  $(id).addEventListener('input',function(){ P[key]=parse(this.value); onParamChange(); });
+}
+bindSlider('sldQty','qty',parseFloat);
+bindSlider('sldPrice','price',parseFloat);
+bindSlider('sldPt','pt',parseFloat);
+bindSlider('sldAq','aq',parseFloat);
+bindSlider('sldVc1','vc1',parseFloat);
+bindSlider('sldF1','f1',parseFloat);
+bindSlider('sldTa','ta',parseFloat);
+bindSlider('sldR','r',parseFloat);
+
+function syncPresets(){
+  var chips=document.querySelectorAll('.presets .chip');
+  for(var i=0;i<chips.length;i++){
+    var c=chips[i];
+    var on=(P.qty===parseFloat(c.getAttribute('data-qty'))
+      &&P.price===parseFloat(c.getAttribute('data-price'))
+      &&P.pt===parseFloat(c.getAttribute('data-pt'))
+      &&P.aq===parseFloat(c.getAttribute('data-aq'))
+      &&P.vc1===parseFloat(c.getAttribute('data-vc1'))
+      &&P.f1===parseFloat(c.getAttribute('data-f1'))
+      &&P.ta===parseFloat(c.getAttribute('data-ta'))
+      &&P.r===parseFloat(c.getAttribute('data-r')));
+    c.classList.toggle('on',on);
+  }
+}
+var presetBtns=document.querySelectorAll('.presets .chip');
+for(var pi=0;pi<presetBtns.length;pi++){
+  presetBtns[pi].addEventListener('click',function(){
+    P.qty=parseFloat(this.getAttribute('data-qty'));
+    P.price=parseFloat(this.getAttribute('data-price'));
+    P.pt=parseFloat(this.getAttribute('data-pt'));
+    P.aq=parseFloat(this.getAttribute('data-aq'));
+    P.vc1=parseFloat(this.getAttribute('data-vc1'));
+    P.f1=parseFloat(this.getAttribute('data-f1'));
+    P.ta=parseFloat(this.getAttribute('data-ta'));
+    P.r=parseFloat(this.getAttribute('data-r'));
+    syncSliders(); onParamChange();
+    toast('已打版：'+this.textContent);
+  });
+}
+$('btnDefault').addEventListener('click',function(){
+  P.qty=DEF.qty; P.price=DEF.price; P.pt=DEF.pt; P.aq=DEF.aq; P.vc1=DEF.vc1;
+  P.f1=DEF.f1; P.ta=DEF.ta; P.r=DEF.r;
+  syncSliders(); onParamChange();
+  toast('已恢复默认参数');
+});
+$('btnStart').addEventListener('click',function(){
+  setStep(2);
+  var el=$('secPanel');
+  if(el.scrollIntoView){ el.scrollIntoView({behavior:'smooth',block:'start'}); }
+});
+$('btnSubmit').addEventListener('click',grade);
+$('btnRestart').addEventListener('click',function(){
+  P.qty=DEF.qty; P.price=DEF.price; P.pt=DEF.pt; P.aq=DEF.aq; P.vc1=DEF.vc1;
+  P.f1=DEF.f1; P.ta=DEF.ta; P.r=DEF.r;
+  syncSliders(); resetRound(false); setStep(2);
+  toast('新一轮开始，参数已恢复默认');
+  var el=$('secDecide');
+  if(el.scrollIntoView){ el.scrollIntoView({behavior:'smooth',block:'start'}); }
+});
+$('btnCopy').addEventListener('click',copyCard);
+$('btnDownload').addEventListener('click',downloadCard);
+$('btnRebuild').addEventListener('click',function(){ buildCard(); toast('已按当前参数重建决策卡'); });
+
+/* ================= 启动 ================= */
+syncSliders();
+lockExport(true);
+setStep(1);
+(function(){ var r=calc(P); placeholderPt(r); renderStatic(r); })();
+
+/* ================= 云收口提交 ================= */
+var cloud=null;
+try{
+  cloud=WorkBuddyCloud.createWorkBuddyCloud({
+    endpoint:'https://ma-lab-submit.app.workbuddy.host',
+    oauthRelayBaseUrl:'https://www.workbuddy.cn/v2/as/genie-baas/oauth',
+    publishableKey:'wbpk_J2ivIU3MBpwtd9XeOywJFz_geY4Jq9Xkb8yaRlNYZy4orirmOoPPXET'
+  });
+}catch(e){ cloud=null; }
+function parseCard(text){
+  function g(mark){
+    var m=text.match(new RegExp('【'+mark+'】([^\\n]*)'));
+    return m?m[1].trim():'';
+  }
+  return { question:g('问题'), assumption:g('假设'), metric:g('指标变化'), suggestion:g('经营建议'), risk:g('风险责任') };
+}
+var cloudSubmitted=false;
+$('btnSubmitCloud').addEventListener('click',function(){
+  if(cloudSubmitted){ toast('本场已提交，无需重复'); return; }
+  var sid=$('subStuId').value.replace(/\s/g,'');
+  var nm=$('subName').value.replace(/^\s+|\s+$/g,'');
+  var cls=$('subClass').value.replace(/^\s+|\s+$/g,'');
+  var msg=$('cloudMsg');
+  if(!sid||!nm||!cls){
+    msg.hidden=false; msg.className='fb bad';
+    msg.textContent='请先填全学号、姓名、班级三项，再提交。';
+    return;
+  }
+  $('inpName').value=(nm+' '+sid).trim();
+  buildCard();
+  var f=parseCard($('cardArea').value);
+  var riskVal=($('inpRisk')&&$('inpRisk').value.trim())||'';
+  var btn=$('btnSubmitCloud'); btn.disabled=true;
+  msg.hidden=false; msg.className='fb ok'; msg.textContent='正在提交…';
+  if(!riskVal){
+    msg.className='fb bad';
+    msg.textContent='请先在决策卡上方“风险责任”栏写下你的分析，再提交。';
+    btn.disabled=false; return;
+  }
+  if(!cloud){
+    msg.className='fb bad';
+    msg.textContent='提交失败：当前环境未能连接教师后台。请改用手机自带浏览器（Safari / Chrome）重新打开本页，或用电脑浏览器打开后重试；也可先下载决策卡文本交回。';
+    btn.disabled=false; return;
+  }
+  cloud.database.rpc('submit_decision_card', {
+    p_task_id:'resp-responsibility-corn',
+    p_student_id:sid, p_class_name:cls, p_student_name:nm,
+    p_card_question:f.question, p_card_assumption:f.assumption,
+    p_card_metric:f.metric, p_card_suggestion:f.suggestion,
+    p_card_risk:riskVal, p_score:st.score
+  }).then(function(res){
+    if(res.error){
+      var code=res.error.code||'';
+      if(code==='23505'){ msg.className='fb bad'; msg.textContent='这份提交已存在，请勿重复提交。'; }
+      else if(code==='42501'){ msg.className='fb bad'; msg.textContent='权限不足，无法写入后台，请联系教师检查配置。'; }
+      else { msg.className='fb bad'; msg.textContent='提交未成功：'+(res.error.message||'未知错误')+'（可先下载决策卡文本交回）'; }
+      btn.disabled=false; return;
+    }
+    cloudSubmitted=true;
+    msg.className='fb ok';
+    msg.textContent='已成功提交到教师后台，谢谢！可继续复制或下载决策卡留存。';
+    toast('提交成功');
+  }).catch(function(err){
+    msg.className='fb bad';
+    msg.textContent='网络异常，提交失败：'+(err&&err.message?err.message:'请检查网络')+'（可先下载决策卡文本交回）';
+    btn.disabled=false;
+  });
+});
+})();
+
+</script>
+</body>
+</html>

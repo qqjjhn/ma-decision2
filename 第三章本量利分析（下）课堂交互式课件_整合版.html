@@ -20,7 +20,7 @@ canvas{display:block;background:#fff;border:1px solid #dde3f0;border-radius:8px;
 button{background:#1F3864;color:#fff;border:none;border-radius:8px;padding:8px 20px;font-size:16px;cursor:pointer}
 table{border-collapse:collapse}
 td,th{padding:6px 8px}
-</style></head><body><h1>课堂交互式课件 · 本量利分析（下） <span class="tag">湘农机械 × 万达影城</span></h1>
+</style></head><body><h1>课堂交互式课件 · 本量利分析（下） <span class="tag">金穗合作社农机配件车间 × 万达影城</span></h1>
 <div class="tabs">
 <button class="tab active" onclick="show(1)">① 因素—利润联动</button>
 <button class="tab" onclick="show(2)">② 双因素热力图</button>
@@ -67,7 +67,7 @@ td,th{padding:6px 8px}
 <label>VC <input id="vc3" type="number" value="45" style="width:76px"></label>
 <label>FC <input id="fc3" type="number" value="15000" style="width:96px"></label>
 <label>V <input id="v3" type="number" value="500" style="width:86px"></label>
-<button onclick="preset3()">载入湘农机械预设</button>
+<button onclick="preset3()">载入金穗合作社农机配件车间预设</button>
 </div>
 <div class="grid">
 <div class="kpi"><div class="lab">单位边际贡献</div><div class="num" id="cm3">55</div></div>
@@ -85,17 +85,17 @@ td,th{padding:6px 8px}
 <canvas id="cv3" width="1000" height="400"></canvas></div></div><div id="m4" class="panel" style="display:none">
 <div class="card">
 <div class="row"><b style="width:220px">销量变动（两企业同步）</b><input id="d4" type="range" min="-25" max="35" step="1" value="0"><span class="val" id="dv4">0%</span></div>
-<p class="note">湘农机械：SP＝100，VC＝45，FC＝15,000/月，V＝500件（DOL＝2.2）｜长沙万达影城：人均60元，VC＝27元，FC＝36万/月，12,000人次（DOL＝11.0）</p>
+<p class="note">金穗合作社农机配件车间：SP＝100，VC＝45，FC＝15,000/月，V＝500件（DOL＝2.2）｜长沙万达影城：人均60元，VC＝27元，FC＝36万/月，12,000人次（DOL＝11.0）</p>
 </div>
 <div class="card"><div class="grid" style="grid-template-columns:1fr 1fr">
-<div class="kpi" style="border-top:6px solid #1F3864"><div class="lab">湘农机械 · 安全边际率45.4%</div>
+<div class="kpi" style="border-top:6px solid #1F3864"><div class="lab">金穗合作社农机配件车间 · 安全边际率45.4%</div>
 <div class="num" id="xprof">12,500</div><div class="note" id="xdol">DOL＝2.2｜利润变动 0%</div></div>
 <div class="kpi" style="border-top:6px solid #c0392b"><div class="lab">万达影城 · 安全边际率9.1%</div>
 <div class="num neg" id="wprof">36,000</div><div class="note" id="wdol">DOL＝11.0｜利润变动 0%</div></div>
 </div>
 <p class="note" id="msg4">销量向下滑动：万达的亏损来得又快又狠——<b>重资产行业高固定成本＝高经营杠杆＝高风险</b>。</p>
 <canvas id="cv4" width="1000" height="420"></canvas>
-<p class="note">图中直线斜率＝DOL：湘农2.2（平缓），万达11.0（陡峭）。万达销量下滑9.1%即跌至保本点，下滑10%即亏损3,600元。</p>
+<p class="note">图中直线斜率＝DOL：金穗2.2（平缓），万达11.0（陡峭）。万达销量下滑9.1%即跌至保本点，下滑10%即亏损3,600元。</p>
 </div></div><script>
 const $=id=>document.getElementById(id);
 const fmt=n=>Math.round(n).toLocaleString('en-US');
@@ -334,7 +334,7 @@ function draw4(){
   const we=$('wprof'); we.textContent=fmt(wp); we.className='num '+(wp<0?'neg':'pos');
   $('wdol').textContent=(wp>0?('DOL＝'+(33*wv/wp).toFixed(1)):('DOL＝∞（已越过保本点）'))+'｜观影 '+fmt(wv)+' 人次｜利润变动 '+(wd>0?'+':'')+wd.toFixed(0)+'%';
   $('msg4').innerHTML = d<=-9 ? '万达已越过保本点（下滑9.1%即保本）——影院、航空、酒店等高固定成本行业的经营风险直观可见。' :
-    d<0 ? '同样销量下滑 '+Math.abs(d)+'%：湘农利润仅降 '+(2.2*d).toFixed(0)+'%，万达却降 '+(11*d).toFixed(0)+'%——杠杆放大的是波动。' :
+    d<0 ? '同样销量下滑 '+Math.abs(d)+'%：金穗利润仅降 '+(2.2*d).toFixed(0)+'%，万达却降 '+(11*d).toFixed(0)+'%——杠杆放大的是波动。' :
     d===0 ? '销量向下滑动：万达的亏损来得又快又狠——重资产行业高固定成本＝高经营杠杆＝高风险。' :
     '同样销量上升 '+d+'%：万达利润＋'+(11*d).toFixed(0)+'%——高风险与高收益同源，都是固定成本这个"支点"放大的。';
   const cv=$('cv4'),g=cv.getContext('2d'),W=cv.width,H=cv.height,L=80,R=30,T=36,B=56;
@@ -355,7 +355,7 @@ function draw4(){
   g.lineWidth=3.5;
   g.strokeStyle='#1F3864'; g.beginPath(); g.moveTo(px(dmin),py(2.2*dmin)); g.lineTo(px(dmax),py(2.2*dmax)); g.stroke();
   g.strokeStyle='#c0392b'; g.beginPath(); g.moveTo(px(dmin),py(11*dmin)); g.lineTo(px(dmax),py(11*dmax)); g.stroke();
-  g.fillStyle='#1F3864'; g.font='bold 15px sans-serif'; g.fillText('湘农 DOL＝2.2',px(dmax)-150,py(2.2*dmax)-8);
+  g.fillStyle='#1F3864'; g.font='bold 15px sans-serif'; g.fillText('金穗 DOL＝2.2',px(dmax)-150,py(2.2*dmax)-8);
   g.fillStyle='#c0392b'; g.fillText('万达 DOL＝11.0',px(dmax)-158,py(11*dmax)-8);
   if(d>=dmin){
     g.fillStyle='#1F3864'; g.beginPath(); g.arc(px(d),py(2.2*d),7,0,7); g.fill();
